@@ -130,6 +130,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 :root {
+  --surface: #fff;
   --ink: #1c302d;
   --muted: #5a6b69;
   --green: #116450;
@@ -151,6 +152,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 * { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, ol { margin: 0; }
 button, select, input { color: inherit; font: inherit; }
+body, input, select { -webkit-text-size-adjust: 100%; }
+:where(button, a, input, select, summary) { touch-action: manipulation; }
+:where(button, a, input, select, summary):focus-visible { scroll-margin-block: 82px 20px; }
 button, a, summary, select, input, label.check { cursor: pointer; }
 button { background: none; border: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
@@ -175,7 +179,7 @@ main.wrap { padding-block: 32px 48px; }
   justify-content: space-between;
   gap: 12px;
 }
-.btn, .icon-btn, .more, .text-link, .check, .links, .subject, .time, .brand, nav a,
+.btn, .icon-btn, .more, .text-link, label.check, .links, .subject, .time, .brand, nav a,
 .head-actions, .subtitle, .subtitle span, .break, #subject-counts span, .book-panel h2 {
   display: inline-flex;
   align-items: center;
@@ -214,7 +218,10 @@ main.wrap { padding-block: 32px 48px; }
 }
 .icon-btn, .btn.quiet { width: 42px; height: 42px; padding: 0; color: var(--muted); }
 .icon-btn { border-radius: 10px; font-size: 16px; }
-.topbar { background: white; border-bottom: 1px solid var(--border); }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.top-actions { display: flex; align-items: center; gap: 12px; }
+#theme { border: 1px solid var(--border); color: var(--green); border-radius: 11px; }
+#theme:hover { background: var(--soft); }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; }
 .brand { color: #124b3f; gap: 11px; font-weight: 750; font-size: 21px; letter-spacing: -.045em; }
 .logo { background: var(--green); border-radius: 13px; color: white; padding: 8px; transform: rotate(-4deg); }
@@ -324,8 +331,8 @@ nav [aria-current]::after {
 }
 .time { font-size: 14px; color: var(--muted); font-weight: 540; font-variant-numeric: tabular-nums; gap: 6px; }
 .time::before { content: ""; height: 16px; border-left: 1px solid var(--border); margin-right: 11px; }
-.check { color: var(--muted); font-weight: 520; font-size: 14px; }
-.session .check { margin-left: auto; }
+label.check { color: var(--muted); font-weight: 520; font-size: 14px; }
+.session label.check { margin-left: auto; }
 input[type="checkbox"] {
   appearance: none;
   margin: 0;
@@ -348,7 +355,7 @@ input[type="checkbox"]:checked::before {
   border-width: 0 0 2px 2px;
   transform: translateY(-1px) rotate(-45deg);
 }
-.check:has(:checked) { color: var(--green); font-weight: 630; }
+label.check:has(:checked) { color: var(--green); font-weight: 630; }
 .session h2 { margin-block: 16px 6px; font-size: clamp(20px, 1.85vw, 24px); }
 .lesson-title { letter-spacing: inherit; text-align: left; }
 .goal, .plan, .course-task { font-size: 15px; line-height: 1.6; color: var(--muted); letter-spacing: -.008em; }
@@ -368,9 +375,63 @@ input[type="checkbox"]:checked::before {
 .next-day { font-size: 14px; color: var(--muted); margin-top: 10px; }
 .plan { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 21px; cursor: auto; }
 .plan h3, .plan h4 { color: var(--ink); }
-.plan ol { list-style: none; padding: 0; margin-block: 16px 20px; }
-.plan li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; margin-bottom: 11px; }
-.plan li strong {
+.plan-heading, .clock-bar, .clock-link { display: flex; align-items: center; gap: 10px; }
+.plan-heading { justify-content: space-between; flex-wrap: wrap; }
+.step-trigger { display: inline-flex; gap: 7px; align-items: center; min-height: 42px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.step-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.step-trigger .chevron { width: 16px; }
+.step-trigger:hover { color: var(--accent); }
+.lesson-nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--paper);
+  margin-block: 12px 22px;
+}
+.lesson-nav button {
+  flex: 1;
+  padding: 8px;
+  font-size: 14px;
+  min-height: 39px;
+  border-radius: 9px;
+  font-weight: 590;
+  color: #486058;
+}
+.lesson-nav button:hover { color: var(--accent); }
+.lesson-nav [aria-pressed="true"] { color: var(--accent); background: white; box-shadow: 0 1px 5px #12352720; font-weight: 700; }
+.session .more { color: var(--accent); background: var(--tint); border-radius: 10px; padding: 9px 13px; }
+.session .more:hover { background: color-mix(in srgb, var(--tint), var(--accent) 7%); }
+.session label.check { min-height: 40px; }
+.btn.resource { min-height: 41px; }
+.notes .to-quiz { color: var(--accent); padding-block: 10px; }
+.notes .to-quiz:hover { text-decoration: underline; text-underline-offset: 3px; }
+.notes h3, .extras h3 { color: var(--ink); }
+[data-step-count] { font-size: 13px; color: var(--accent); font-weight: 650; }
+.timer-start { min-height: 39px; padding: 8px 12px; color: var(--accent); font-size: 13px; }
+.study-steps { list-style: none; padding: 0; margin-block: 9px 18px; }
+.study-steps label {
+  display: grid;
+  grid-template-columns: 21px 61px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 11px 6px;
+  cursor: pointer;
+  color: #364a44;
+  border-radius: 10px;
+}
+.study-steps label:hover { background: var(--paper); }
+.study-steps input { margin-top: 2px; }
+.study-steps a {
+  color: var(--accent);
+  font-weight: 630;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.session.math:has(.plan:not([hidden]) [data-section="files"]:not([hidden])) .session-actions > .links {
+  display: none;
+}
+.study-steps strong {
   background: var(--tint);
   color: var(--accent);
   font-size: 12.5px;
@@ -379,27 +440,195 @@ input[type="checkbox"]:checked::before {
   border-radius: 7px;
   padding-block: 3px;
 }
-.notes { padding-bottom: 23px; }
-.notes p { margin-top: 8px; }
-.example { background: var(--tint); color: #483775; margin: 16px 0; padding: 15px; border-radius: 13px; }
+.study-steps label:has(:checked) { color: var(--muted); }
+.study-steps input:checked + strong { background: var(--soft); color: var(--green); }
+.study-steps .now-studying label { background: var(--tint); }
+.study-steps .now-studying strong { background: white; color: var(--accent); }
+.study-steps li, .plan, .session { scroll-margin-block: 92px 24px; }
+
+/* Keep the same clock running as the student moves between lessons. */
+#study-clock {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid #cfe4db;
+  background: #f1faf6;
+  box-shadow: 0 2px 6px rgb(26 73 54 / 5%);
+  color: #134e40;
+}
+.clock-bar { min-height: 66px; padding-block: 6px; }
+.clock-link { text-align: left; gap: 17px; margin-right: auto; min-height: 48px; }
+.clock-link:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.clock-link [role="timer"] { font-size: 24px; font-weight: 730; letter-spacing: -.05em; }
+.clock-link b, .clock-link small { display: block; }
+.clock-link b { font-size: 14px; font-weight: 680; }
+.clock-link small { color: #47685f; font-size: 12px; font-weight: 550; }
+.clock-bar .icon-btn { color: var(--green); }
+.clock-bar, .time { font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .clock-link { gap: 10px; }
+  .clock-link [role="timer"] { font-size: 21px; }
+  .clock-bar { min-height: 58px; gap: 4px; }
+  .clock-bar .btn { font-size: 12px; padding: 7px; min-height: 40px; }
+  .clock-bar [data-clock-pause] { width: 40px; font-size: 15px; }
+  .clock-bar [data-clock-pause] span { display: none; }
+  .clock-link b { font-size: 13px; }
+  .clock-link small { font-size: 11.5px; }
+}
+@media (max-width: 370px) {
+  .clock-link { gap: 7px; }
+  .clock-link [role="timer"] { font-size: 18px; }
+  .clock-bar .icon-btn { width: 35px; }
+  .clock-bar .btn { padding-inline: 6px; }
+}
+.notes { padding-bottom: 0; }
+.notes h3 { font-size: 18px; }
+.notes p, .drive-help p { margin-top: 8px; color: #354942; }
+.notes .tip { margin-block: 12px 20px; }
+.formula {
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.75;
+  margin-top: 14px;
+}
+.formula sub, .formula sup { font-size: .68em; line-height: 0; }
+.formula .integral {
+  position: relative;
+  display: inline-block;
+  font-size: 1.25em;
+  line-height: 1.45;
+  padding-right: .46em;
+  margin-block: .15em;
+}
+.integral sub, .integral sup { position: absolute; left: .58em; font-size: .5em; font-weight: 560; }
+.integral sub { bottom: 10%; }
+.integral sup { top: 12%; }
+.example { background: var(--tint); margin: 14px 0; padding: 15px; border-radius: 13px; }
+.example p { color: color-mix(in srgb, var(--accent), #15271d 60%); }
 .example h4, .drive-help summary, .drill[open] summary { color: var(--accent); }
-.notes details { margin-top: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-.notes summary { color: #33463f; font-size: 14px; font-weight: 550; }
-.notes summary:hover, .notes .drive-help summary { color: var(--accent); }
-.notes .links { margin-top: 10px; }
-.notes .drive-help { padding-bottom: 18px; }
-.quiz { border-radius: 13px; background: #f6f8f6; padding: 16px; margin-top: 19px; }
-.quiz p { margin-top: 6px; color: #364a44; }
 summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 summary::-webkit-details-marker { display: none; }
-.solution summary { justify-content: flex-start; color: var(--accent); margin-top: 8px; width: fit-content; gap: 6px; font-weight: 620; font-size: 14px; }
-.extras { margin-top: 24px; }
+.drive-help summary { color: var(--accent); }
+.solution summary { justify-content: flex-start; }
+.solution summary .chevron { display: inline-block; }
+.primer { margin-top: 8px; }
+.primer + .example { margin-top: 5px; }
+.primer summary { line-height: 1.45; }
+.primer summary .chevron { flex-shrink: 0; }
+.lesson-reference {
+  margin-top: 15px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #2d403a;
+}
+.lesson-reference th, .lesson-reference td { padding: 9px 7px; border-bottom: 1px solid var(--border); }
+.lesson-reference th { text-align: left; font-weight: 590; }
+.lesson-reference td { text-align: center; }
+.lesson-reference tr:last-child td { color: var(--accent); font-weight: 630; }
+.lesson-reference tr:first-child th, .lesson-reference tr:first-child td { padding-top: 4px; }
+.lesson-reference td:first-of-type { white-space: nowrap; }
+@media (max-width: 420px) {
+  .lesson-reference { font-size: 13px; }
+  .lesson-reference th, .lesson-reference td { padding: 8px 4px; }
+}
+.drive-help { margin-block: 18px 0; }
+.drive-help summary { font-weight: 620; font-size: 14px; min-height: 42px; }
+.drive-help .links, .extras > .links { margin-top: 12px; }
+.extras > .links + .topic { margin-top: 12px; }
+.extras > .links + h3 { margin-top: 22px; }
+.extras .to-quiz { min-height: 42px; color: var(--accent); }
+.paper-questions { margin: 10px 0 16px; padding-left: 22px; }
+.paper-questions li { padding: 6px 0 6px 4px; }
+.paper-questions li::marker { color: var(--accent); font-weight: 650; }
+.quiz, [data-section], .lesson-nav, .prompt, .feedback { scroll-margin-block: 82px 20px; }
+.quiz-top, .quiz-nav, .quiz-nav button, .quiz-actions, .quiz-finished, .choice, #review {
+  display: flex;
+  align-items: center;
+}
+.quiz-top, .quiz-actions { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.quiz-top h3 { font-size: 18px; }
+.quiz-top small { font-weight: 550; }
+.quiz-nav { gap: 7px; }
+.quiz-nav button {
+  justify-content: center;
+  gap: 2px;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.quiz-nav button .icon { width: 14px; }
+.quiz-nav .correct { color: #126344; background: #ecf8ef; }
+.quiz-nav .retry { color: #934408; background: #fff5e6; }
+.quiz-nav [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--tint); }
+.quiz .prompt { margin: 18px 0 14px; font-size: 16px; line-height: 1.55; font-weight: 620; }
+.quiz .prompt:focus { outline: none; }
+.choices { display: grid; gap: 9px; }
+.choice {
+  gap: 12px;
+  padding: 11px 14px;
+  min-height: 49px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 540;
+}
+.choice span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: #f0f4f1;
+  color: #486158;
+  border-radius: 8px;
+  font-weight: 650;
+  font-size: 13px;
+}
+.choice > .icon { margin-left: auto; }
+.choice[aria-disabled="true"] { cursor: default; }
+.choice:hover:not([aria-disabled="true"]):not([aria-pressed="true"]) { border-color: var(--accent); }
+.choice.correct, .feedback.correct { background: #effaf3; color: #125639; border-color: #6abd92; }
+.choice.retry, .feedback.retry { background: #fff5e9; color: #834114; border-color: #db9045; }
+.choice.correct span { background: #157054; color: white; }
+.choice.retry span { background: #a24d1a; color: white; }
+.feedback { margin-top: 15px; padding: 13px 16px; border-radius: 12px; }
+.feedback p { margin-top: 3px; }
+.solution[open] { width: 100%; }
+.solution p { padding: 4px 0 11px; color: var(--ink); }
+.solution summary, .quiz-actions .text-link { color: var(--accent); min-height: 42px; gap: 6px; font-weight: 620; font-size: 14px; }
+.quiz-actions { margin-top: 10px; }
+.quiz-finished { color: var(--green); gap: 7px; font-size: 14px; font-weight: 650; }
+.finish-lesson { width: 100%; margin-top: 10px; background: var(--accent); color: #fff; border-color: var(--accent); }
+.finish-lesson:hover { color: #fff; background: color-mix(in srgb, var(--accent), black 12%); }
+#review {
+  margin-top: 16px;
+  width: 100%;
+  gap: 8px;
+  border-top: 1px solid #c3dfd1;
+  padding-top: 14px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 650;
+}
+#review [data-icon="arrow"] { margin-left: auto; }
+#review:hover #review-title { text-decoration: underline; text-underline-offset: 3px; }
 .topic { padding-block: 17px; }
 .topic + .topic { border-top: 1px solid var(--border); }
 .topic:last-child { padding-bottom: 0; }
 .topic h4 { margin-bottom: 9px; }
 .topic .btn { text-align: left; font-size: 13px; padding-inline: 11px; }
-.topic .video { color: var(--accent) !important; }
+.topic .resource:not(.primary) .video { color: var(--green); }
 
 /* Weekly progress and handouts */
 aside { display: flex; flex-direction: column; gap: 19px; min-width: 0; }
@@ -462,6 +691,43 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 }
 .filters [aria-pressed="true"] { background: var(--green); color: white; }
 .library-main { align-self: start; }
+.find-resources {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  border: 1px solid #cfdad4;
+  border-radius: 13px;
+  margin-bottom: 16px;
+  padding: 1px 4px 1px 14px;
+  color: var(--muted);
+}
+.find-resources:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px #1d806416; }
+.find-resources input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  cursor: text;
+  padding: 9px 0;
+}
+.find-resources input::placeholder { color: var(--muted); font-size: 14px; }
+.find-resources input::-webkit-search-cancel-button { display: none; }
+#result-count { color: var(--muted); font-size: 14px; }
+#result-count:empty { margin: 0; }
+.topic-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; margin-bottom: 9px; }
+.topic-heading h3 { font-size: 16px; }
+.topic-heading button { font-size: 13px; min-height: 36px; }
+.topic > small { display: inline-block; font-weight: 590; margin-bottom: 4px; color: var(--muted); }
+#library .filters button { min-height: 40px; }
+#library .collection > summary { min-height: 42px; }
+#library-list > p { color: var(--muted); font-size: 14px; }
+#library .sources a { min-height: 36px; }
+#library .sources { gap: 8px; }
 #library-list { margin-top: 19px; padding-top: 19px; border-top: 1px solid var(--border); }
 #library-list > .topic:first-child { padding-top: 0; }
 #library-list > .links { margin-bottom: 9px; }
@@ -473,6 +739,8 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 .sources a:hover { text-decoration: underline; }
 .course-layout { display: grid; grid-template-columns: 295px minmax(0, 1fr); gap: 22px; align-items: start; }
 .week-list { padding: 13px; }
+#week-select { display: none; }
+#reset-chapter:disabled { display: none; }
 .week-list h2 { display: flex; justify-content: space-between; margin: 7px 10px 15px; }
 .week-list h2 span { color: var(--green); }
 .week-list button { display: block; text-align: left; width: 100%; padding: 11px 12px; border-radius: 10px; font-size: 14px; }
@@ -488,12 +756,21 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 99px; }
 .course-task small { font-weight: 620; font-size: 13px; color: var(--green); }
 .course-task strong { display: block; font-size: 16px; font-weight: 640; color: var(--ink); }
 .course-task summary:hover strong { color: var(--green); }
+.course-task .topic { color: var(--ink); padding-block: 14px 6px; }
+.course-task .topic h4 { font-weight: 640; }
+.course-task > details { scroll-margin-block: 84px 16px; }
+.course-task > input:checked + details > summary strong { color: var(--green); }
+.extra-sessions > summary { min-height: 42px; justify-content: start; color: var(--green); font-size: 14px; font-weight: 600; }
+.course-note { margin: 10px 0 6px; padding: 12px 14px; border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 14px; }
 dialog { padding: 0; border: none; border-radius: 20px; color: var(--ink); width: min(410px, 93%); box-shadow: 0 18px 70px #123e342b; }
 dialog::backdrop { background: rgb(9 38 32 / 40%); }
+#confirm-action form { padding: 23px; }
+#confirm-detail { color: var(--muted); margin-block: 12px 20px; }
+#confirm-action .row { justify-content: end; gap: 8px; flex-wrap: wrap; }
 #time-form { padding: 18px 24px 24px; }
 #time-date { font-size: 14px; color: var(--muted); margin: 0 0 24px; }
 #time-form > label { font-weight: 580; font-size: 14px; color: var(--ink); }
-select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10px; margin-top: 8px; background: white; }
+select { width: 100%; font-size: 16px; border: 1px solid #cad8cf; border-radius: 9px; padding: 10px; margin-top: 8px; background: white; }
 #time-preview { background: var(--paper); padding: 14px; border-radius: 10px; margin-block: 18px; font-size: 14px; }
 #time-preview div { display: flex; justify-content: space-between; padding-block: 3px; }
 #time-preview small { display: block; margin-top: 6px; color: var(--muted); }
@@ -527,6 +804,7 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
   .wrap { width: min(92%, 790px); }
   .topbar-inner { min-height: 68px; gap: 10px; }
   .brand { font-size: 18px; gap: 8px; }
+  .top-actions { gap: 8px; }
   .logo { padding: 7px; border-radius: 11px; }
   .logo .icon { width: 22px; height: 22px; }
   nav { gap: 20px; }
@@ -540,9 +818,10 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
   .weekday { font-size: 13px; }
   .session h2 { font-size: 22px; }
   .course-layout { grid-template-columns: minmax(0, 1fr); }
-  .week-list { display: flex; gap: 5px; overflow-x: auto; }
-  .week-list h2 { align-self: center; flex-direction: column; white-space: nowrap; font-size: 16px; margin: 0 10px; }
-  .week-list button { flex: 0 0 166px; padding: 8px; }
+  .week-list { display: flex; gap: 16px; align-items: center; }
+  .week-list h2 { white-space: nowrap; font-size: 16px; gap: 10px; margin: 0 5px; }
+  .week-list button { display: none; }
+  #week-select { display: block; min-width: 0; margin-top: 0; text-overflow: ellipsis; }
 }
 @media (max-width: 760px) {
   .topbar-inner { flex-wrap: wrap; padding-top: 13px; gap: 9px; }
@@ -555,7 +834,8 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
   .subtitle { font-size: 13px; gap: 6px 12px; }
   .subtitle span + span::before { margin-right: 4px; }
   .head-actions { flex: none; }
-  .head-actions .btn, #export { min-height: 38px; padding: 8px 12px; font-size: 13px; }
+  #theme { height: 40px; width: 40px; }
+  .head-actions .btn, #export { min-height: 40px; padding: 8px 12px; font-size: 13px; }
   .days { gap: 6px; margin-bottom: 17px; }
   .day { min-height: 67px; border-radius: 12px; }
   .weekday { display: none; }
@@ -573,14 +853,14 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
   .session h2 { font-size: 20px; }
   .session-meta { gap: 12px; }
   .time::before { margin-right: 6px; }
-  .check, .time { font-size: 13px; }
+  label.check, .time { font-size: 13px; }
   .btn.resource { max-width: 100%; }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 32px); }
   .page-head h1 { font-size: clamp(20px, 5.4vw, 24px); }
   .head-actions { position: absolute; right: 0; top: 0; }
-  .head-actions .btn { padding: 6px 9px; min-height: 34px; font-size: 12px; }
+  .head-actions .btn { padding: 6px 9px; min-height: 38px; font-size: 12px; }
   #edit-time .icon { margin-right: 5px; }
   .subtitle { margin-top: 13px; font-size: 12px; gap: 5px 9px; }
   .subtitle span { gap: 5px; }
@@ -597,25 +877,47 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
   .subject-icon { width: 34px; height: 34px; border-radius: 11px; font-size: 17px; }
   .time { gap: 5px; font-size: 12.5px; }
   .time::before { display: none; }
-  .check { font-size: 12px; gap: 6px; }
-  .session .check span { display: none; }
-  .session .check { padding: 7px; margin-right: -7px; }
+  label.check { font-size: 12px; gap: 6px; }
+  .session label.check span { display: none; }
+  .session label.check { padding: 7px; margin-right: -7px; }
   input[type="checkbox"] { width: 22px; height: 22px; }
   .session h2 { margin-top: 13px; font-size: 19px; }
   .goal, .plan, .course-task { font-size: 14px; }
   .session-actions { margin-top: 15px; gap: 9px; }
   .links { gap: 7px; }
   .btn.resource, .topic .btn { min-height: 38px; font-size: 12.5px; padding-inline: 10px; }
-  .more { width: 100%; margin-top: 3px; border-top: 1px solid #edf0ed; padding-top: 10px; min-height: 32px; color: var(--accent); font-size: 13px; }
+  .more { width: 100%; border-radius: 10px; min-height: 44px; color: var(--accent); font-size: 14px; background: var(--tint); }
+  .more:hover { background: color-mix(in srgb, var(--tint), var(--accent) 7%); }
   .break { min-height: 44px; }
   .plan { padding-top: 14px; margin-top: 12px; }
-  .plan li { gap: 9px; grid-template-columns: 58px 1fr; }
-  .plan li strong { font-size: 12px; }
+  .study-steps label { grid-template-columns: 22px minmax(0, 1fr); gap: 5px 10px; padding: 10px 6px; }
+  .study-steps label span { grid-column: 2; }
+  .study-steps strong { font-size: 12px; padding-inline: 9px; width: fit-content; }
+  .step-trigger { font-size: 13px; gap: 5px; }
+  .plan-heading { gap: 4px; }
+  .lesson-nav { margin-block: 8px 17px; }
+  .lesson-nav button { font-size: 13px; padding: 6px 4px; }
+  .quiz .prompt { font-size: 15px; }
+  .choice { padding: 9px 10px; gap: 8px; font-size: 14px; }
+  .quiz-nav { gap: 5px; }
+  .quiz-nav button { min-width: 37px; }
+  .formula { font-size: 16px; }
+  .timer-start { padding: 8px; font-size: 12px; gap: 5px; }
   .progress-top img { max-width: 54%; }
   .dashboard { gap: 16px; }
   .filters { gap: 5px; }
   .filters button { padding: 8px 10px; font-size: 13px; }
-  .week-list { padding: 8px; }
+  .week-list { padding: 13px; flex-direction: column; align-items: stretch; gap: 11px; }
+  .week-list h2 { margin-inline: 2px; }
+  #week-select { padding: 10px 4px; }
+  .course-layout { gap: 14px; }
+  .course-main .filters { margin-block: 13px 15px; }
+  .course-note { padding: 11px; }
+  #reset-chapter { min-height: 36px; padding: 6px 9px; font-size: 13px; }
+  #library .filters button { padding-inline: 9px; }
+  .find-resources { padding-left: 10px; gap: 7px; }
+  .find-resources input::placeholder { font-size: 13px; }
+  .topic-heading h3 { font-size: 15px; }
   .course-task { gap: 10px; }
   .course-task strong { font-size: 15px; margin-block: 4px; }
 }
@@ -632,6 +934,11 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
 }
 @media (max-width: 370px) {
   .head-actions { position: static; }
+  #export { width: 40px; padding: 0; }
+  #export .icon { margin: 0; }
+  .export-label { display: none; }
+  .timer-start { font-size: 11.5px; padding-inline: 7px; }
+  .step-trigger { font-size: 12.5px; }
   #schedule .page-head { flex-wrap: wrap; }
   nav a [data-icon] { display: none; }
   .wrap { width: calc(100% - 24px); }
@@ -645,6 +952,78 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
   #subject-counts { font-size: 13px; }
   .brand { font-size: 17px; }
 }
+/* Night reading palette. Keep printed sheets on white paper. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #101c1a;
+    --surface: #192a26;
+    --ink: #edf5f2;
+    --muted: #b6c9c1;
+    --border: #354c44;
+    --soft: #204339;
+    --green: #86dfbf;
+    --shadow: 0 2px 6px #00000020;
+  }
+  [data-theme="dark"] .math { --accent: #c4afff; --tint: #352c4d; --dot: #bba0ff; }
+  [data-theme="dark"] .physics { --accent: #ffb47c; --tint: #483023; --dot: #ffa361; }
+  [data-theme="dark"] :focus-visible { outline-color: #85debe; }
+  [data-theme="dark"] :is(.btn, .day, .panel, dialog, select),
+  [data-theme="dark"] .study-steps .now-studying strong,
+  [data-theme="dark"] .lesson-nav [aria-pressed="true"] {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  [data-theme="dark"] :is(.brand, .text-link, .course-task small, .step-trigger:hover) { color: var(--green); }
+  [data-theme="dark"] .logo { background: #17785f; }
+  [data-theme="dark"] :is(.btn.primary, .btn.solid, .finish-lesson, .day[aria-pressed="true"], .filters [aria-pressed="true"]) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d211c;
+  }
+  [data-theme="dark"] :is(.btn.primary, .btn.solid, .finish-lesson, .filters [aria-pressed="true"]):hover {
+    background: color-mix(in srgb, var(--accent), white 10%);
+  }
+  [data-theme="dark"] :is(.subtitle .icon, .break, .break .icon, .clock-link small, .lesson-nav button, .choice span, .day .weekday),
+  [data-theme="dark"] .filters button:not([aria-pressed="true"]),
+  [data-theme="dark"] .resource:not(.primary) .icon,
+  [data-theme="dark"] #progress-count span {
+    color: var(--muted);
+  }
+  [data-theme="dark"] .day[aria-pressed="true"] .weekday { color: #164439; }
+  [data-theme="dark"] .day:hover:not([aria-pressed="true"]) { background: var(--soft); }
+  [data-theme="dark"] .choice.correct span { color: #e1fff3; background: #14664f; }
+  [data-theme="dark"] .choice.retry span { color: #ffecd5; background: #803e12; }
+  [data-theme="dark"] .day[aria-pressed="true"] .day-done { background: #164439; color: white; }
+  [data-theme="dark"] .day.partial .day-done { background: #f2ad54; }
+  [data-theme="dark"] :is(.book-row, .find-resources) { border-color: var(--border); }
+  [data-theme="dark"] .break::before, [data-theme="dark"] .break::after { border-color: var(--border); }
+  [data-theme="dark"] :is(.day:hover, .session:hover, .choice:hover), [data-theme="dark"] #theme:hover { border-color: #649b88; }
+  [data-theme="dark"] :is(.resource:not(.primary), .notes p, .drive-help p, .solution p, .lesson-reference, .study-steps label) {
+    color: var(--ink);
+  }
+  [data-theme="dark"] :is(.lesson-nav [aria-pressed="true"], .quiz-actions .text-link, .session .to-quiz,
+     .resource:not(.primary):hover, .lesson-nav button:hover) { color: var(--accent); }
+  [data-theme="dark"] :is(.filters button:not([aria-pressed="true"]), .choice span) { background: #293c36; }
+  [data-theme="dark"] :is(.week-list button:hover, .icon-btn:hover, .btn:not(.solid,.primary,.finish-lesson):hover) {
+    color: var(--accent);
+    background: var(--tint);
+  }
+  [data-theme="dark"] #study-clock { background: #162f28; border-color: #315548; color: #c8efe1; }
+  [data-theme="dark"] .progress-card { background: #173b31; border-color: #2a5546; color: #d9f8ed; }
+  [data-theme="dark"] #review { border-color: #376155; }
+  [data-theme="dark"] progress { background: #365b4f; }
+  [data-theme="dark"] progress::-webkit-progress-bar { background: #365b4f; }
+  [data-theme="dark"] input[type="checkbox"] { background: #192d27; border-color: #7d9f91; }
+  [data-theme="dark"] input[type="checkbox"]:checked { background: #167657; border-color: #78cbad; }
+  [data-theme="dark"] .grade.g10 { background: #293d58; color: #bcdafa; }
+  [data-theme="dark"] .grade.g11 { background: #1f463c; color: #9ce4cd; }
+  [data-theme="dark"] .grade.g12 { background: #3c3053; color: #d8c5ff; }
+  [data-theme="dark"] :is(.quiz-nav button, .choice, .feedback).correct { background: #193d31; color: #adebd3; border-color: #4b9c7b; }
+  [data-theme="dark"] :is(.quiz-nav button, .choice, .feedback).retry { background: #432e1c; color: #ffd4a5; border-color: #c98b53; }
+  [data-theme="dark"] .quiz-nav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+  [data-theme="dark"] #storage-error { color: #ffbf87; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
@@ -652,8 +1031,20 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
   @page { size: A4 portrait; margin: 14mm; }
   :root, body { background: white; color: black; font-size: 10pt; }
   main.wrap { width: 100%; padding: 0; }
-  .topbar, #schedule .dashboard, .head-actions, #days, #storage-error, #reset-chapter { display: none; }
+  .topbar, #study-clock, #schedule .dashboard, .head-actions, #days, #storage-error, #reset-chapter { display: none; }
   #print-week { display: block; }
+  .print-sheet .page-head { display: none; }
+  #print-week h1 { font-size: 17pt; margin-bottom: 3mm; }
+  #print-week h2 { font-size: 12pt; margin: 6mm 0 2mm; }
+  #print-week .paper-questions { margin: 0 0 3mm; }
+  #print-week .paper-questions li { break-inside: avoid; font-size: 11pt; }
+  #print-week .paper-questions li::after {
+    content: "";
+    display: block;
+    height: 8mm;
+    margin-top: 8mm;
+    border-block: 1px dotted #8e9894;
+  }
   #print-week table { width: 100%; border-collapse: collapse; margin-bottom: 6mm; }
   #print-week td, #print-week th { padding: 3mm; border: .3mm solid #acbbb4; text-align: left; }
   #print-week th { white-space: nowrap; }
@@ -681,11 +1072,30 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
           <a href="#hoc-lieu" data-nav="library"><span data-icon="library"></span>Kho học liệu</a>
           <a href="#chuong-3" data-nav="chapter"><span data-icon="map"></span>Lộ trình Lý</a>
         </nav>
-        <button class="btn solid" id="export" title="Tải 14 buổi học về lịch cá nhân (.ics)">
-          <span data-icon="download"></span>Tải lịch<span class="wide-only"> .ics</span>
-        </button>
+        <div class="top-actions">
+          <button class="icon-btn" type="button" id="theme" aria-label="Chế độ tối" aria-pressed="false" title="Bật chế độ tối">
+            <span data-icon="moon"></span>
+          </button>
+          <button class="btn solid" id="export" aria-label="Tải lịch .ics" title="Tải 14 buổi học về lịch cá nhân (.ics)">
+            <span data-icon="download"></span><span class="export-label">Tải lịch</span><span class="wide-only"> .ics</span>
+          </button>
+        </div>
       </div>
     </header>
+    <section id="study-clock" aria-label="Đồng hồ học tập" hidden>
+      <div class="wrap clock-bar">
+        <button class="clock-link" type="button" data-clock-open>
+          <span role="timer" data-countdown></span>
+          <span><b></b><small data-clock-caption></small></span>
+        </button>
+        <button class="btn" type="button" data-clock-pause></button>
+        <button class="btn solid" type="button" data-clock-next hidden></button>
+        <button class="icon-btn" type="button" data-clock-stop aria-label="Dừng đồng hồ" title="Dừng đồng hồ">
+          <span data-icon="close"></span>
+        </button>
+        <span class="sr-only" data-clock-status role="status"></span>
+      </div>
+    </section>
     <main class="wrap">
       <p role="alert" id="storage-error" hidden>Trình duyệt đang chặn lưu dữ liệu. Tiến độ và giờ học chỉ được giữ trong lần mở này.</p>
       <section id="schedule" aria-labelledby="schedule-title">
@@ -719,6 +1129,9 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
                 <strong id="percent">0%</strong>
               </div>
               <div id="subject-counts"></div>
+              <button type="button" id="review" hidden>
+                <span data-icon="retry"></span><span id="review-title"></span><span data-icon="arrow"></span>
+              </button>
             </section>
             <section class="book-panel panel">
               <h2><span data-icon="folder"></span>Tài liệu mang lên lớp</h2>
@@ -745,6 +1158,16 @@ select { width: 100%; border: 1px solid #cad8cf; border-radius: 9px; padding: 10
         <div id="time-preview" aria-live="polite"></div>
         <label class="check"><input type="checkbox" id="all-days">Áp dụng cho cả 7 ngày</label>
         <button class="btn solid" type="submit">Lưu giờ học</button>
+      </form>
+    </dialog>
+    <dialog id="confirm-action" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-detail"></p>
+        <div class="row">
+          <button type="submit" class="btn" value="cancel" autofocus>Hủy</button>
+          <button type="submit" class="btn solid" id="confirm-submit" value="accept"></button>
+        </div>
       </form>
     </dialog>
   <script>
@@ -1049,7 +1472,7 @@ const tasks = [
   [
     ["lesson", 90, "Từ trường của dòng điện đơn giản", "Nắm quy tắc nắm tay phải. Học công thức sau khi hiểu hình và chiều đường sức."],
     ["practice", 60, "Luyện 3 dạng dòng điện", "Dòng điện thẳng, vòng dây, ống dây: mỗi dạng làm 2 câu cơ bản."],
-    ["practice", 30, "Chữa bài và tạo thẻ nhớ", "Tạo 6 flashcard về chiều B, khoảng cách và các đại lượng trong công thức."],
+    ["practice", 30, "Chữa bài và tạo thẻ nhớ", "Tạo 6 thẻ nhớ về chiều B, khoảng cách và các đại lượng trong công thức."],
   ],
   [
     ["lesson", 90, "Lực Lorentz", "Xác định chiều bằng quy tắc bàn tay trái. Phân biệt lực từ và lực Lorentz."],
@@ -1059,12 +1482,12 @@ const tasks = [
   [
     ["lesson", 90, "Từ thông và cảm ứng điện từ", "Hiểu ý nghĩa Φ = BScosα bằng hình, sau đó mới ghi công thức."],
     ["practice", 60, "Phiếu cảm ứng điện từ", "Làm bài nhận biết chiều biến thiên từ thông và dòng điện cảm ứng."],
-    ["practice", 30, "Sơ đồ nguyên nhân–kết quả", "Vẽ chuỗi: biến thiên từ thông → suất điện động → dòng điện cảm ứng."],
+    ["practice", 30, "Sơ đồ nguyên nhân–kết quả", "Vẽ sơ đồ từ thông biến thiên → suất điện động cảm ứng → dòng điện nếu mạch kín."],
   ],
   [
     ["lesson", 90, "Suất điện động cảm ứng", "Đọc đồ thị chậm, chia từng đoạn tăng/giảm và xác định dấu."],
     ["practice", 60, "Luyện đồ thị cơ bản", "Làm 3 đồ thị. Ghi rõ vì sao chọn chiều dòng điện."],
-    ["practice", 30, "Ôn 5 tuần đầu", "Làm mini-test 10 câu, ghi lại 3 lỗ hổng cần bù."],
+    ["practice", 30, "Ôn 5 tuần đầu", "Chọn 2 câu mỗi tuần từ 5 phiếu đầu. Làm lại 10 câu và ghi 3 chỗ dễ nhầm."],
   ],
   [
     ["lesson", 90, "Ôn lực từ và bàn tay trái", "Tóm tắt một trang, ưu tiên hình vẽ và chiều vectơ."],
@@ -1079,7 +1502,7 @@ const tasks = [
   [
     ["lesson", 90, "Ôn lực Lorentz", "Tập trung sơ đồ q–v–B và chuyển động tròn của điện tích."],
     ["practice", 60, "Dạng điện tích chuyển động", "Làm 4 câu cơ bản, kiểm tra đơn vị trước khi tính."],
-    ["practice", 20, "Flashcard công thức", "Ôn công thức theo ý nghĩa đại lượng, không học thuộc rời rạc."],
+    ["practice", 20, "Thẻ nhớ công thức", "Ôn công thức theo ý nghĩa đại lượng, không học thuộc rời rạc."],
   ],
   [
     ["lesson", 90, "Ôn cảm ứng điện từ", "Lenz, đồ thị, suất điện động và thanh kim loại chuyển động."],
@@ -1088,7 +1511,7 @@ const tasks = [
   ],
   [
     ["lesson", 90, "Tổng kết Chương 3", "Vẽ bản đồ 6 nhánh: từ trường, lực từ, dòng điện, Lorentz, từ thông, cảm ứng."],
-    ["practice", 75, "Đề tổng hợp chương", "Làm như thi thật. Đánh dấu câu cần xem lại thay vì đứng quá lâu."],
+    ["practice", 75, "Đề tổng hợp chương", "Chọn 2 câu mỗi chủ đề trong các phiếu đã học. Làm trong 60 phút và dành 15 phút so đáp án."],
     ["practice", 30, "Chốt kế hoạch tiếp theo", "Xem lại tiến độ và chọn 3 dạng bài cần luyện thêm trong tuần sau."],
   ],
 ];
@@ -1153,9 +1576,9 @@ const studyWeek = [
       goal: 'Ôn công thức, làm lại các câu sai và kiểm tra dấu khi thay cận.',
       steps: [
         [15, 'Viết lại nguyên hàm của 1, x và x². Lấy đạo hàm để tự kiểm tra.'],
-        [25, 'Xem một ví dụ trong video. Dừng trước bước thay cận và tự tính F(b) − F(a).'],
-        [25, 'Chọn 3 câu trong PDF, ưu tiên câu từng sai. Khoanh bước sai đầu tiên.'],
-        [10, 'Làm bài tự kiểm tra bên dưới và ghi một lỗi cần tránh.'],
+        [25, 'Xem ví dụ trong video hoặc đọc mục Bài học. Che phần thay cận và tự tính F(b) − F(a).'],
+        [25, 'Làm 3 câu trong PDF hoặc mục Tự luyện. Với mỗi câu sai, tìm phép tính đầu tiên khác lời giải.'],
+        [10, 'Đổi cận ở câu 3 trong Tự luyện rồi tính lại. Ghi một lỗi cần tránh.'],
       ],
       question: 'Tính tích phân của 2x + 1 từ 0 đến 2. Nếu đảo hai cận thì kết quả đổi thế nào?',
       answer: 'Một nguyên hàm là F(x) = x² + x. Ta có F(2) − F(0) = 6. Đảo cận được −6.',
@@ -1166,10 +1589,10 @@ const studyWeek = [
       topics: ['charge', 'force'],
       pages: [[10, 1, 2], [11, 1]],
       steps: [
-        [15, 'Mở lớp 10 trang 1. Đổi 40 mA và 5 μC rồi so kết quả ở cuối trang.'],
-        [20, 'Sang trang 2. Vẽ hai lực ngược chiều, lấy độ lớn lực lớn trừ lực nhỏ và chỉ chiều hợp lực.'],
-        [25, 'Xem phần cấu tạo nguyên tử, đọc đầu trang 1 lớp 11. Vẽ hai cặp điện tích cùng dấu và trái dấu.'],
-        [15, 'Làm câu 1 phần Thử ngay của lớp 11 trang 1. Giải thích điều gì xảy ra khi vật mất electron.'],
+        [15, 'Mở PDF lớp 10 trang 1. Đổi 40 mA và 5 μC, rồi so kết quả ở cuối trang.'],
+        [20, 'Sang trang 2. Vẽ hai lực cùng tác dụng lên một vật, 7 N sang trái và 3 N sang phải. Tìm độ lớn và chiều hợp lực.'],
+        [25, 'Đọc mục Bài học hoặc xem video Cấu tạo nguyên tử. Vẽ lực lên hai điện tích cùng dấu rồi đổi dấu một điện tích.'],
+        [15, 'Làm câu 1 phần Thử ngay ở trang 1 lớp 11. Mở Tự luyện để kiểm tra dấu điện tích và đổi đơn vị.'],
       ],
       question: 'Một vật có điện tích −2 μC đặt gần vật mang +3 μC. Hai vật hút hay đẩy nhau? Đổi −2 μC sang C.',
       answer: 'Hai điện tích trái dấu hút nhau. Tiền tố μ ứng với 10⁻⁶, nên −2 μC = −2 × 10⁻⁶ C. Hai lực cùng phương, ngược chiều và bằng nhau về độ lớn.',
@@ -1182,7 +1605,7 @@ const studyWeek = [
       goal: 'Tự tìm giao điểm với trục Ox và chia khoảng khi hàm số đổi dấu.',
       steps: [
         [10, 'Phác đồ thị y = x − 1 trên đoạn [0, 3]. Tô hai miền nằm hai phía trục Ox.'],
-        [25, 'Xem ví dụ tính diện tích khi đề chưa cho hình. Ghi công thức tích phân của |f(x)|.'],
+        [25, 'Đọc ví dụ trong Bài học hoặc xem video. Ghi công thức tính diện tích bằng tích phân của |f(x)|.'],
         [30, 'Làm 3 câu cơ bản. Giải f(x) = 0, xét dấu từng khoảng rồi mới bỏ dấu giá trị tuyệt đối.'],
         [10, 'Đối chiếu lời giải và kiểm tra kết quả diện tích luôn không âm.'],
       ],
@@ -1213,7 +1636,7 @@ const studyWeek = [
       steps: [
         [10, 'Nhắc lại cách tính diện tích với trục Ox. Thay trục Ox bằng một đồ thị thứ hai.'],
         [25, 'Xem một ví dụ có hình. Đọc hoành độ giao điểm và ghi dấu của f(x) − g(x).'],
-        [30, 'Làm 3 bài. Tách khoảng tại nơi hai đồ thị đổi vị trí rồi tích phân hàm trên trừ hàm dưới.'],
+        [30, 'Làm 3 câu Tự luyện. Chia khoảng khi hai đường đổi vị trí, rồi lấy tích phân của hàm trên trừ hàm dưới.'],
         [10, 'So cận và thứ tự hai hàm với phần chữa bài.'],
       ],
       question: 'Tính diện tích miền kín giữa y = x và y = x².',
@@ -1243,8 +1666,8 @@ const studyWeek = [
       steps: [
         [15, 'Nhắc lại diện tích hình vuông, tròn và tam giác. Đánh dấu biến x trong hình.'],
         [25, 'Xem ví dụ thiết diện vuông góc với Ox. Ghi hai cận và biểu thức S(x).'],
-        [25, 'Tự làm 2 ví dụ trong PDF theo công thức V là tích phân của S(x) từ a đến b.'],
-        [10, 'Kiểm tra đơn vị thể tích và làm bài ngắn bên dưới.'],
+        [25, 'Tự làm 2 ví dụ trong PDF hoặc Tự luyện. Tính thể tích bằng tích phân của S(x) từ a đến b.'],
+        [10, 'Kiểm tra đơn vị thể tích và làm câu 3 trong mục Tự luyện.'],
       ],
       question: 'Với 0 ≤ x ≤ 2, mỗi thiết diện vuông góc với Ox là hình vuông cạnh x. Thể tích bằng bao nhiêu?',
       answer: 'Diện tích mỗi thiết diện là S(x) = x². Lấy tích phân từ 0 đến 2, ta có V = 2³/3 = 8/3 đơn vị thể tích.',
@@ -1273,7 +1696,7 @@ const studyWeek = [
       steps: [
         [10, 'Nhắc lại S = πr² và cách lấy thiết diện từ bài hôm trước.'],
         [25, 'Xem ví dụ quay miền giới hạn bởi đồ thị và Ox. Đánh dấu bán kính trên hình.'],
-        [30, 'Làm 3 câu. Viết π ngoài tích phân và kiểm tra dấu ngoặc khi bình phương hàm.'],
+        [30, 'Làm 3 câu Tự luyện. Viết π ngoài tích phân và kiểm tra dấu ngoặc khi bình phương hàm.'],
         [10, 'So kết quả với bài chữa. Ghi lại một trường hợp dễ quên hệ số π.'],
       ],
       question: 'Quay miền dưới đồ thị y = x, phía trên Ox, từ x = 0 tới x = 2 quanh Ox. Tính thể tích.',
@@ -1333,7 +1756,7 @@ const studyWeek = [
       steps: [
         [10, 'Tách giá trị ban đầu, tốc độ biến thiên và mốc thời gian trong đề.'],
         [25, 'Xem một ví dụ về hàm tốc độ. Ghi lượng cuối bằng lượng đầu cộng tích phân của tốc độ thay đổi.'],
-        [25, 'Làm một câu đúng sai trong phiếu. Ghi phép tính bên cạnh từng mệnh đề.'],
+        [25, 'Làm câu 2 và 3 trong Tự luyện hoặc một câu đúng sai trong phiếu. Ghi phép tính bên cạnh từng mệnh đề.'],
         [15, 'Xem bài chữa, chọn một câu sai trong tuần và giải lại từ đầu.'],
       ],
       question: 'Bể có sẵn 5 lít nước và được bơm vào với tốc độ 2t + 1 lít/phút. Sau 3 phút bể có 12 lít, đúng hay sai? Giả sử nước không thoát ra.',
@@ -1360,14 +1783,32 @@ const studyWeek = [
 // Original mini-lessons for evenings when the course files are unavailable.
 const mathNotes = {
   '29/12': {
-    rule: 'Nếu F′(x) = f(x), tích phân của f từ a đến b bằng F(b) − F(a). Với xⁿ, tăng số mũ lên 1 rồi chia cho số mũ mới (n là số nguyên không âm).',
-    example: 'Tính tích phân của 3x² − 2 từ 1 đến 2. Chọn F(x) = x³ − 2x. Khi đó F(2) = 4 và F(1) = −1. Kết quả là 4 − (−1) = 5.',
+    title: 'Nguyên hàm là gì?',
+    primer: [
+      'Đọc ký hiệu tích phân thế nào?',
+      'Đọc từ trái sang phải. Số a ở dưới dấu ∫ là cận dưới, số b ở trên là cận trên. Ký hiệu dx cho biết biến đang dùng là x. Nếu F(x) = x² thì F(3) − F(1) = 3² − 1² = 8.',
+    ],
+    reference: [
+      ['Hàm f(x)', '1', 'x', 'x²'],
+      ['Một nguyên hàm F(x)', 'x', 'x²/2', 'x³/3'],
+    ],
+    formula: '∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)',
+    tip: 'Với xⁿ và n nguyên không âm, tăng số mũ lên 1 rồi chia cho số mũ mới. Khi thay cận, nhớ đặt cả giá trị F(a) trong ngoặc để tránh sai dấu.',
+    rule: 'Tìm nguyên hàm của f là tìm một hàm F sao cho lấy đạo hàm của F được f. Ví dụ, (x²/2)′ = x nên x²/2 là một nguyên hàm của x. Tính tích phân bằng cách thay cận trên vào F rồi trừ giá trị ở cận dưới.',
+    example: 'Tính tích phân của 3x² − 2 từ 1 đến 2. Chọn F(x) = x³ − 2x vì F′(x) = 3x² − 2. Thay cận được F(2) = 8 − 4 = 4 và F(1) = 1 − 2 = −1. Kết quả là 4 − (−1) = 5.',
     drills: [
       ['Tính tích phân của 4x từ 1 đến 3.', 'F(x) = 2x². Kết quả là 18 − 2 = 16.'],
       ['Tính tích phân của x² + 1 từ −1 đến 1.', 'F(x) = x³/3 + x. Lấy 4/3 trừ đi −4/3 được 8/3.'],
     ],
   },
   '30/12': {
+    title: 'Miền nằm dưới trục Ox vẫn có diện tích',
+    primer: [
+      'Hai vạch | | quanh hàm số có nghĩa gì?',
+      'Giá trị tuyệt đối là khoảng cách đến số 0. Trên đoạn có f(x) âm, lấy −f(x) để chiều cao của miền là số dương. Chẳng hạn, khi f(1) = −3 thì chiều cao ở x = 1 là 3.',
+    ],
+    formula: 'S = ∫<sub>a</sub><sup>b</sup> |f(x)| dx',
+    tip: 'Cách tự kiểm tra với đường thẳng là tính diện tích từng tam giác bằng nửa tích đáy và chiều cao. Điểm chạm Ox mà hàm không đổi dấu thì không cần đổi công thức.',
     rule: 'Diện tích giữa đồ thị và trục Ox là tích phân của |f(x)|. Giải f(x) = 0 trong đoạn, thử dấu ở từng khoảng. Đoạn dưới Ox thì đổi dấu hàm trước khi tính.',
     example: 'Với y = 2x − 2 trên [0, 2], nghiệm là x = 1. Trên [0, 1] dùng 2 − 2x, trên [1, 2] dùng 2x − 2. Hai phần cùng có diện tích 1, tổng bằng 2.',
     drills: [
@@ -1376,6 +1817,13 @@ const mathNotes = {
     ],
   },
   '31/12': {
+    title: 'Lấy đường trên trừ đường dưới',
+    primer: [
+      'Làm sao tìm đủ hai giao điểm?',
+      'Ví dụ, giải x² = 3x bằng cách chuyển vế rồi đặt x ra ngoài. Ta được x(x − 3) = 0, nên x = 0 hoặc x = 3. Chia ngay hai vế cho x sẽ làm mất nghiệm 0.',
+    ],
+    formula: 'S = ∫<sub>a</sub><sup>b</sup> |f(x) − g(x)| dx',
+    tip: 'Chọn một số ở giữa hai giao điểm và thay vào cả hai hàm. Đường nào cho giá trị lớn hơn nằm trên trong khoảng đó.',
     rule: 'Giải f(x) = g(x) để tìm giao điểm. Trên từng khoảng, lấy hàm có đồ thị nằm trên trừ hàm có đồ thị nằm dưới. Cộng diện tích các phần.',
     example: 'Với y = 2x và y = x², ta có 2x = x² tại 0 và 2. Thử x = 1 thì 2x > x². Diện tích là [x² − x³/3] từ 0 đến 2, bằng 4/3.',
     drills: [
@@ -1384,6 +1832,13 @@ const mathNotes = {
     ],
   },
   '01/01': {
+    title: 'Ghép các lát mỏng thành thể tích',
+    primer: [
+      'Thiết diện là hình nào?',
+      'Hình dung cắt ngang một ổ bánh. Mặt vừa cắt là thiết diện. Một lát dày 0,1 cm với diện tích mặt cắt gần như cố định 20 cm² có thể tích xấp xỉ 2 cm³. Tích phân cộng thể tích các lát mỏng.',
+    ],
+    formula: 'V = ∫<sub>a</sub><sup>b</sup> S(x) dx',
+    tip: 'Cạnh hình vuông là x thì diện tích lát cắt là x². Nếu đề đã cho diện tích S(x), đưa thẳng S(x) vào tích phân.',
     rule: 'Cắt vật thể theo các mặt phẳng vuông góc với Ox. Gọi S(x) là diện tích một lát cắt tại x. Thể tích V là tích phân của S(x) từ vị trí đầu đến vị trí cuối.',
     example: 'Mỗi lát cắt trên [0, 2] là hình chữ nhật có hai cạnh 3 và x + 1. Khi đó S(x) = 3x + 3. Tính [3x²/2 + 3x] từ 0 đến 2 được 12.',
     drills: [
@@ -1392,6 +1847,13 @@ const mathNotes = {
     ],
   },
   '02/01': {
+    title: 'Từ bán kính đến diện tích lát cắt',
+    primer: [
+      'Đề cho đường kính thì lấy bán kính ở đâu?',
+      'Gọi d là đường kính của lát cắt tròn. Bán kính bằng d/2 nên diện tích là πd²/4. Nếu đường kính là 6 cm, bán kính là 3 cm và diện tích là 9π cm².',
+    ],
+    formula: 'V = π ∫<sub>a</sub><sup>b</sup> [f(x)]² dx',
+    tip: 'Khai triển cả bình phương trước khi tìm nguyên hàm. Với f(x) = x + 1 thì [f(x)]² = x² + 2x + 1.',
     rule: 'Quay miền giữa y = f(x) và trục Ox quanh Ox. Lát cắt là hình tròn bán kính |f(x)|, nên S(x) = π[f(x)]². Khi tính thể tích, bình phương cả biểu thức f(x).',
     example: 'Với y = √x trên [0, 4], bình phương bán kính được x. V = π nhân với tích phân của x từ 0 đến 4, bằng 8π.',
     drills: [
@@ -1400,6 +1862,13 @@ const mathNotes = {
     ],
   },
   '03/01': {
+    title: 'Đi về chỗ cũ vẫn có quãng đường',
+    primer: [
+      'Vận tốc bằng 0 thì vật có đổi chiều?',
+      'Thử dấu vận tốc ngay trước và sau thời điểm đó. Với v(t) = (t − 1)², hai bên t = 1 đều có v dương. Vật dừng trong chốc lát rồi tiếp tục theo chiều cũ.',
+    ],
+    formula: 'Δx = ∫<sub>a</sub><sup>b</sup> v(t) dt     ·     s = ∫<sub>a</sub><sup>b</sup> |v(t)| dt',
+    tip: 'Nếu bạn đi 2 m về bên trái rồi đi 2 m về bên phải, độ dịch chuyển là 0 m và quãng đường là 4 m.',
     rule: 'Độ dịch chuyển là tích phân của vận tốc v(t). Quãng đường là tích phân của tốc độ |v(t)|. Nếu v đổi dấu, hãy tách khoảng và cộng độ lớn các độ dịch chuyển.',
     example: 'Với v(t) = t − 2 m/s từ 0 tới 4 s, vật đổi chiều ở giây thứ 2. Nguyên hàm là t²/2 − 2t. Độ dịch chuyển từng đoạn là −2 m và 2 m. Vật về chỗ cũ sau khi đi được 4 m.',
     drills: [
@@ -1408,11 +1877,137 @@ const mathNotes = {
     ],
   },
   '04/01': {
+    title: 'Tìm lượng tăng thêm rồi cộng phần có sẵn',
+    primer: [
+      'Tốc độ thay đổi âm thì tính thế nào?',
+      'Chọn chiều nước đi vào là dương. Nếu nước chảy ra 2 lít mỗi phút trong 3 phút thì lượng thay đổi là −6 lít. Bể có sẵn 9 lít sẽ còn 9 + (−6) = 3 lít.',
+    ],
+    formula: 'Q(b) = Q(a) + ∫<sub>a</sub><sup>b</sup> r(t) dt',
+    tip: 'Đặt dấu âm cho phần chảy ra nếu chọn chiều bơm vào là dương. Với r tính bằng lít/phút, đổi số giây sang phút bằng cách chia cho 60.',
     rule: 'Nếu r(t) là tốc độ thay đổi một đại lượng, tích phân của r trên khoảng xét là lượng thay đổi. Cộng với giá trị ban đầu để tìm giá trị cuối. Đổi thời gian về đúng đơn vị của r.',
     example: 'Bể có 10 lít, bơm vào 3t lít/phút với t tính theo phút. Sau 2 phút, lượng thêm là 3 × 2² / 2 = 6 lít. Lượng cuối là 16 lít.',
     drills: [
       ['Bể có 100 lít, nước chảy ra 2 lít/phút trong 10 phút. Còn bao nhiêu?', 'Tốc độ thay đổi là −2 lít/phút. Lượng còn lại là 100 − 2 × 10 = 80 lít.'],
       ['Máy bơm 4 lít/phút trong 90 giây. Khẳng định bơm thêm 360 lít đúng hay sai?', 'Sai. Đổi 90 giây thành 1,5 phút. Máy bơm thêm 4 × 1,5 = 6 lít.'],
+    ],
+  },
+};
+
+// Each lesson stands on its own when the class video or a PDF is out of reach.
+const physicsNotes = {
+  '29/12': {
+    title: 'Dấu điện tích cho biết điều gì?',
+    primer: [
+      'Vì sao mất electron lại mang điện dương?',
+      'Ban đầu, điện tích âm của các electron cân bằng điện tích dương trong vật trung hòa. Mỗi electron mang −1,6 × 10⁻¹⁹ C. Mất 2 electron làm điện tích tăng thêm 2 × 1,6 × 10⁻¹⁹ = 3,2 × 10⁻¹⁹ C.',
+    ],
+    reference: [
+      ['Hai điện tích', 'Trái dấu', 'Cùng dấu'],
+      ['Hướng lực', '+ →  ← −', '← +  + →'],
+      ['Tương tác', 'Hút nhau', 'Đẩy nhau'],
+    ],
+    rule: 'Electron mang điện âm. Một vật trung hòa có tổng điện tích bằng 0. Nếu mất bớt electron, vật tích điện dương. Nếu nhận thêm electron, vật tích điện âm. Hai điện tích cùng dấu đẩy nhau, trái dấu hút nhau.',
+    formula: '1 mA = 0,001 A     ·     1 μC = 0,000001 C',
+    example: 'Đổi 40 mA bằng cách chia 40 cho 1 000, được 0,04 A. Điện tích −5 μC bằng −5 × 10⁻⁶ C. Nếu đặt nó bên trái một điện tích dương, lực hút lên nó hướng sang phải.',
+    tip: 'Vẽ mũi tên từ vật đang xét. Nếu có lực 7 N sang phải và 4 N sang trái cùng tác dụng lên vật đó, hợp lực là 3 N sang phải.',
+    drills: [
+      ['Đổi 250 mA thành ampe.', 'm là một phần nghìn. Lấy 250 chia cho 1 000 được 0,25 A.'],
+      ['Một vật trung hòa mất hai electron. Đưa một điện tích âm đến gần, chúng hút hay đẩy nhau?', 'Vật mất điện tích âm nên trở thành vật tích điện dương. Hai điện tích trái dấu hút nhau.'],
+    ],
+  },
+  '30/12': {
+    title: 'Đặt điện tích vào điện trường',
+    primer: [
+      'Thay số vào công thức Coulomb thế nào?',
+      'Hai điện tích +2 μC và −3 μC cách nhau 30 cm trong không khí. Đổi 30 cm thành 0,3 m. Tích hai độ lớn là 6 × 10⁻¹² C². Lực bằng (9 × 10⁹ × 6 × 10⁻¹²) / 0,3² = 0,6 N. Hai điện tích trái dấu nên hút nhau.',
+    ],
+    rule: 'Điện trường cho biết một điện tích đặt ở đó sẽ chịu lực thế nào. Mũi tên E chỉ chiều lực lên điện tích dương. Với điện tích âm, đảo chiều mũi tên lực. E đo bằng N/C, q đo bằng C và lực F đo bằng N.',
+    formula: 'F = |q|E     ·     F = k|q₁q₂|/r²',
+    example: 'Biết E = 500 N/C hướng lên và q = −4 μC. Độ lớn lực bằng 4 × 10⁻⁶ × 500 = 0,002 N. Vì q âm, lực hướng xuống.',
+    tip: 'Khi đề cho hai điện tích điểm cách nhau r trong không khí, dùng công thức Coulomb với k ≈ 9 × 10⁹ N·m²/C². Đổi 20 cm thành 0,2 m rồi mới bình phương để có 0,04 m².',
+    drills: [
+      ['Giữ nguyên hai điện tích. Tăng khoảng cách từ 10 cm lên 20 cm thì lực thay đổi thế nào?', 'Khoảng cách tăng gấp 2, bình phương khoảng cách tăng gấp 4. Lực còn một phần tư.'],
+      ['E hướng sang trái. Đặt q = +3 μC tại đó. Lực điện hướng nào?', 'Điện tích thử dương chịu lực cùng chiều điện trường. Lực hướng sang trái.'],
+    ],
+  },
+  '31/12': {
+    title: 'Điện tích, điện áp và dòng điện',
+    primer: [
+      'Chữ C là điện dung hay đơn vị điện tích?',
+      'Trong Q = CU, chữ C là điện dung của tụ, đơn vị là fara (F). Trong 1 A = 1 C/s, chữ C sau con số là đơn vị culông. Ký hiệu Δq là lượng điện tích đi qua tiết diện dây trong thời gian Δt.',
+    ],
+    rule: 'U đo bằng vôn (V). Nếu lực điện thực hiện công 6 J khi chuyển 2 C từ A đến B thì U<sub>AB</sub> = 6/2 = 3 V. Tụ điện tích điện trên hai bản. Q là độ lớn điện tích một bản, C trong công thức Q = CU là điện dung, đo bằng fara (F).',
+    formula: 'Q = CU     ·     I<sub>tb</sub> = Δq/Δt',
+    example: 'Tụ 3 μF được nạp đến 4 V. Mỗi bản có độ lớn điện tích 3 × 4 = 12 μC. Nếu 12 μC đi qua một tiết diện dây trong 2 s, dòng điện trung bình là 6 μA.',
+    tip: 'Trong dây kim loại, electron chuyển động có hướng ngược chiều dòng điện quy ước. 1 A nghĩa là 1 C đi qua tiết diện dây mỗi giây.',
+    drills: [
+      ['Tụ điện 5 μF được nạp đến 2 V. Tính điện tích trên bản dương.', 'Lấy điện dung nhân với hiệu điện thế. Q = 5 × 2 = 10 μC.'],
+      ['Dòng điện không đổi 200 mA chạy trong 2 phút. Điện lượng đi qua tiết diện dây là bao nhiêu?', 'Đổi 200 mA = 0,2 A và 2 phút = 120 s. Δq = I × Δt = 0,2 × 120 = 24 C.'],
+    ],
+  },
+  '01/01': {
+    title: 'Nhìn đường đi của dòng điện',
+    primer: [
+      'Vì sao phải lấy nghịch đảo lần nữa?',
+      'Với hai điện trở 4 Ω và 6 Ω mắc song song, ta có 1/R<sub>tđ</sub> = 1/4 + 1/6 = 5/12 (Ω⁻¹). Đảo phân số để tìm R<sub>tđ</sub>, được 12/5 = 2,4 Ω. Kết quả nhỏ hơn cả 4 Ω lẫn 6 Ω.',
+    ],
+    reference: [
+      ['Cách mắc', 'Nối tiếp', 'Song song'],
+      ['Như nhau', 'I', 'U'],
+      ['Cộng lại', 'U₁ + U₂', 'I₁ + I₂'],
+    ],
+    rule: 'U là hiệu điện thế giữa hai đầu điện trở, I là cường độ dòng qua nó, R là điện trở đo bằng ôm (Ω). Nối tiếp chỉ có một đường đi nên I như nhau và các R cộng lại. Hai điện trở cùng nối vào hai điểm thì mắc song song, có cùng U.',
+    formula: 'I = U/R     ·     1/R<sub>tđ</sub> = 1/R₁ + 1/R₂',
+    example: 'Đặt 12 V vào hai điện trở 4 Ω và 12 Ω mắc song song. Dòng hai nhánh là 12/4 = 3 A và 12/12 = 1 A. Dòng chính bằng 4 A. Suy ra điện trở tương đương 12/4 = 3 Ω.',
+    tip: 'Điện trở tương đương của hai điện trở dương mắc song song phải nhỏ hơn từng điện trở thành phần. Với mạch hỗn hợp, thu gọn cụm song song trước.',
+    drills: [
+      ['Mắc nối tiếp 3 Ω và 6 Ω vào nguồn có hiệu điện thế 9 V. Tìm dòng qua điện trở 6 Ω.', 'Điện trở toàn mạch là 9 Ω. Dòng chung bằng 9/9 = 1 A nên dòng qua điện trở 6 Ω cũng bằng 1 A.'],
+      ['Hai điện trở 8 Ω giống nhau mắc song song có điện trở tương đương bao nhiêu?', '1/R = 1/8 + 1/8 = 1/4. Lấy nghịch đảo được R = 4 Ω.'],
+    ],
+  },
+  '02/01': {
+    title: 'Từ dòng điện đến đường sức từ',
+    primer: [
+      'Nguồn điện cung cấp bao nhiêu năng lượng?',
+      'Giữa hai cực của nguồn có hiệu điện thế U. Nguồn duy trì 6 V và dòng 0,5 A qua một bóng đèn thì công suất đèn là 6 × 0,5 = 3 W. Mỗi giây đèn nhận 3 J, sau 2 phút đèn nhận 3 × 120 = 360 J.',
+    ],
+    rule: 'Nơi có dòng điện có từ trường. Đường sức quanh một dây thẳng dài là các đường tròn có tâm trên dây, nằm trong các mặt phẳng vuông góc với dây. Nắm bàn tay phải sao cho ngón cái chỉ theo dòng điện. Bốn ngón khum chỉ chiều đường sức từ.',
+    formula: 'P = UI     ·     W = Pt     ·     B ≈ 2 × 10⁻⁷ I/r',
+    example: 'Dây thẳng rất dài trong không khí mang dòng 5 A. Tại điểm cách dây 10 cm, r = 0,1 m nên B ≈ 2 × 10⁻⁷ × 5/0,1 = 10⁻⁵ T. Đổi chiều dòng điện thì B đảo hướng.',
+    tip: 'B đo bằng tesla (T). Dấu ⊙ là đầu mũi tên đi về phía mắt, dấu ⊗ là đuôi mũi tên đi xa mắt. Với thiết bị có U và I không đổi, P đo bằng W và t tính bằng giây thì điện năng W tính bằng J.',
+    drills: [
+      ['Đèn dùng điện một chiều 6 V, dòng 0,5 A. Đèn tiêu thụ bao nhiêu điện năng trong 1 phút?', 'P = 6 × 0,5 = 3 W. Một phút bằng 60 s. Điện năng là 3 × 60 = 180 J.'],
+      ['Dòng điện đi vào mặt giấy ⊗. Nhìn từ phía bạn, đường sức từ quay theo chiều nào?', 'Chĩa ngón cái tay phải vào mặt giấy. Các ngón tay khum theo chiều kim đồng hồ.'],
+    ],
+  },
+  '03/01': {
+    title: 'Chọn công thức theo vật chịu lực',
+    primer: [
+      'Khi nào dùng sin 0°, khi nào dùng sin 90°?',
+      'Đặt hai mũi tên I và B chung gốc để nhìn góc giữa chúng. Cùng chiều thì sin 0° = 0, ngược chiều thì sin 180° = 0. Vuông góc thì sin 90° = 1 và lực lớn nhất với cùng B, I, ℓ.',
+    ],
+    rule: 'Với dây dẫn, dùng cường độ dòng điện I và chiều dài ℓ của đoạn trong từ trường. Với một hạt, dùng độ lớn điện tích |q| và tốc độ v. Góc α là góc giữa chiều dòng điện hoặc vận tốc với vectơ B.',
+    formula: 'F<sub>dây</sub> = BIℓ sin α     ·     F<sub>hạt</sub> = |q|vB sin α',
+    example: 'Một đoạn dây dài 25 cm có dòng điện 4 A, vuông góc với B = 0,2 T. Đổi ℓ = 0,25 m. Vì sin 90° = 1, ta được F = 0,2 × 4 × 0,25 = 0,2 N.',
+    tip: 'Đặt bàn tay trái để đường sức từ đi vào lòng bàn tay, bốn ngón theo chiều dòng điện. Ngón cái choãi ra 90° chỉ chiều lực. Với hạt dương, bốn ngón theo vận tốc. Với hạt âm, đảo chiều lực vừa tìm.',
+    drills: [
+      ['Dòng điện chạy dọc theo đường sức từ. Lực từ lên đoạn dây bằng bao nhiêu?', 'Góc bằng 0° hoặc 180° nên sin α = 0. Lực từ bằng 0 N.'],
+      ['Một hạt dương bay sang phải, B hướng vào trang giấy. Nếu đổi sang hạt âm có cùng độ lớn điện tích và cùng vận tốc thì lực hướng nào?', 'Hạt dương chịu lực hướng lên. Đổi dấu điện tích làm đảo chiều lực, nên lực lên hạt âm hướng xuống.'],
+    ],
+  },
+  '04/01': {
+    title: 'Từ thông thay đổi thì điều gì xảy ra?',
+    primer: [
+      'Đề cho góc với mặt vòng thì đổi ra sao?',
+      'Pháp tuyến là đường vuông góc với mặt vòng. Nếu B hợp với mặt vòng góc 30° thì góc nhọn với pháp tuyến là 60°. Để tính độ lớn từ thông, nhân BS với cos 60° = 1/2.',
+    ],
+    rule: 'Từ thông Φ qua một vòng phẳng trong từ trường đều phụ thuộc B, diện tích S và góc α giữa B với đường vuông góc mặt vòng. Khi Φ thay đổi, xuất hiện suất điện động cảm ứng. Mạch kín sẽ có dòng cảm ứng.',
+    formula: 'Φ = BS cos α     ·     |e<sub>tb</sub>| = N|ΔΦ|/Δt',
+    example: 'Từ thông mỗi vòng của cuộn 50 vòng tăng từ 1 lên 5 mWb trong 0,1 s. Độ biến thiên là 0,004 Wb. Độ lớn suất điện động trung bình bằng 50 × 0,004/0,1 = 2 V.',
+    tip: 'Từ trường cảm ứng chống lại sự thay đổi từ thông. Nếu từ thông hướng vào giấy đang tăng, từ trường cảm ứng hướng ra. Nếu từ thông hướng vào đang giảm, từ trường cảm ứng hướng vào.',
+    drills: [
+      ['B vuông góc mặt vòng dây, B = 0,2 T, S = 50 cm². Tính độ lớn từ thông qua vòng.', '50 cm² = 0,005 m². B cùng phương pháp tuyến nên |cos α| = 1. Độ lớn từ thông là 0,001 Wb = 1 mWb.'],
+      ['Từ thông qua vòng kín hướng ra khỏi trang và đang giảm. Dòng cảm ứng chạy theo chiều nào khi nhìn vào trang?', 'Theo Lenz, từ trường cảm ứng hướng ra để chống lại sự giảm. Ngón cái tay phải chỉ ra ngoài, các ngón khum ngược chiều kim đồng hồ.'],
     ],
   },
 };
@@ -1426,6 +2021,9 @@ const studyCalendar = (() => {
   const subjects = { math: 'Toán', physics: 'Vật lý' };
   const weekdays = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
   const vietnamOffset = 7 * 60;
+  const pagesRoot = 'https://hdhperson12.github.io/lich-hoc/';
+  const publishedBooks = Object.fromEntries(Object.entries(notebooks).map(([grade, book]) =>
+    [grade, pagesRoot + book.file.split('/').pop()]));
 
   function dayInfo(date) {
     const [year, month, day] = date.split('-');
@@ -1496,6 +2094,10 @@ const studyCalendar = (() => {
     return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   }
 
+  function lessonHash(date, subject) {
+    return '#ngay-' + date + (subject === 'math' ? '-toan' : '-vat-ly');
+  }
+
   function makeICS(starts) {
     const calendar = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Goc Hoc Tap//Lich Toan Ly//VI',
@@ -1508,15 +2110,24 @@ const studyCalendar = (() => {
       for (const [subject, name] of Object.entries(subjects)) {
         const session = day[subject];
         const [from, to] = times[subject];
-        const details = [session.goal, '', ...session.steps.map(([min, text]) => `${min} phút · ${text}`)];
-        if (session.pages) details.push('', 'Tài liệu mang lên lớp', ...session.pages.map(pageLabel));
+        const page = pagesRoot + lessonHash(day.date, subject);
+        const details = [session.goal, 'Mở bài và tự luyện · ' + page, '',
+          ...session.steps.map(([min, text]) => `${min} phút · ${text}`),
+        ];
+        if (session.pages) {
+          details.push('', 'Tài liệu mang lên lớp');
+          for (const ref of session.pages) {
+            const [grade, first] = ref;
+            details.push(`${pageLabel(ref)} · ${publishedBooks[grade]}#page=${first}`);
+          }
+        }
         const links = subject === 'math' ? mathLinks[dayInfo(day.date).date] : topicLinks(session.topics[0]);
         details.push('', ...links.map(([, label, url]) => `${label} · ${url}`));
         calendar.push(
           'BEGIN:VEVENT', `UID:${day.date}-${subject}@gochoctap.local`,
           `DTSTAMP:${created}`, `DTSTART:${when(from)}`, `DTEND:${when(to)}`,
           `SUMMARY:${escapeICS(name + ' – ' + session.title)}`,
-          `DESCRIPTION:${escapeICS(details.join('\n'))}`, `URL:${links[0][2]}`, 'END:VEVENT',
+          `DESCRIPTION:${escapeICS(details.join('\n'))}`, `URL:${page}`, 'END:VEVENT',
         );
       }
     }
@@ -1525,8 +2136,8 @@ const studyCalendar = (() => {
   }
 
   return {
-    startDefault, startChoices, subjects, pause, dayInfo, clock, slots, range, onOpen,
-    topicLinks, pageLabel, makeICS,
+    startDefault, startChoices, subjects, pause, duration, dayInfo, clock, slots, range, onOpen,
+    topicLinks, pageLabel, publishedBooks, lessonHash, makeICS,
   };
 })();
 
@@ -1535,12 +2146,18 @@ const drawIcon = (() => {
   const paths = {
     book: '<path d="M12 6C9 3.5 5 3.5 2 4.5v15c3-1 7-1 10 1 3-2 7-2 10-1v-15c-3-1-7-1-10 1.5Zm0 0v14.5"/><path d="M16 4v7l2-1.5 2 1.5V4" fill="#ffda7b" stroke="#ffda7b" stroke-width="1"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m3 0h1m3 0h1"/>',
+    search: '<circle cx="10.8" cy="10.8" r="7.4"/><path d="m16.2 16.2 5 5"/>',
     library: '<path d="M3 4h4v16H3zM10 4h3v16h-3zM15.5 5l3.2-.7 3 15-3.2.7zM3 9h4m3 7h3"/>',
     map: '<circle cx="5" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
     printer: '<path d="M6 8V3h12v5m0 9h2a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2m0-3h12v7H6zM18 11h.2"/>',
+    sun: '<circle cx="12" cy="12" r="4.6"/><path d="M12 1.5v2m0 17v2m10.5-10.5h-2m-17 0h-2M4.6 4.6 6 6m12 12 1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/>',
     moon: '<path d="M21 13a9.3 9.3 0 0 1-10-10 9.3 9.3 0 1 0 10 10Z"/><path d="M17 3v5m-2.5-2.5h5"/>',
     sliders: '<circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/><path d="M3 7h2m6 0h10M3 17h10m6 0h2"/>',
+    play: '<path d="m7 4 13 8-13 8Z" fill="currentColor" stroke-width="1.2"/>',
+    pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+    retry: '<path d="M4 5v6h6M4.1 11a8.5 8.5 0 1 1 1.2 5.5"/>',
+    timer: '<path d="M9 2h6m-3 0v3m6 2 2-2M12 9v5l3 1"/><circle cx="12" cy="13.5" r="8.5"/>',
     clock: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/>',
     math: '<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8m-8 5h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"/>',
     physics: '<ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
@@ -1561,61 +2178,491 @@ const drawIcon = (() => {
     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
 })();
 
-// Classic scripts allow opening the study folder directly, including offline.
-(() => {
-  const $ = selector => document.querySelector(selector);
-  const {
-    startDefault, startChoices, subjects, pause, dayInfo, clock, slots, range, onOpen,
-    topicLinks, pageLabel, makeICS,
-  } = studyCalendar;
+// The two drills and the final check in each lesson have a correct choice
+// followed by two common mistakes. Feedback is tied to the selected mistake.
+const practiceChoices = {
+  '29/12': {
+    math: [
+      ['16',
+        ['18', 'Bạn đã thay cận trên. Hãy trừ tiếp giá trị của nguyên hàm tại x = 1.'],
+        ['8', 'Đạo hàm của 2x² là 4x. Kiểm tra lại hệ số của nguyên hàm.']],
+      ['8/3',
+        ['0', 'x² + 1 luôn dương. Hai nửa của khoảng [−1, 1] đóng góp diện tích bằng nhau.'],
+        ['4/3', 'Đó là kết quả trên [0, 1]. Đề còn có đoạn từ −1 đến 0.']],
+      ['6, đảo cận được −6',
+        ['6, đảo cận vẫn được 6', 'Khi đổi cận, F(b) − F(a) trở thành F(a) − F(b).'],
+        ['4, đảo cận được −4', 'Bạn đã tính phần 2x. Nguyên hàm của số 1 còn đóng góp một số hạng x.']],
+    ],
+    physics: [
+      ['0,25 A',
+        ['2,5 A', 'Từ miliampe sang ampe cần dịch dấu phẩy sang trái ba chữ số.'],
+        ['250 000 A', 'Miliampe là đơn vị nhỏ hơn ampe. Hãy chia cho 1 000.']],
+      ['Hút nhau',
+        ['Đẩy nhau', 'Mỗi electron mang điện âm. Mất electron làm tổng điện tích của vật tăng.'],
+        ['Vật vẫn trung hòa', 'Điện tích dương và âm cân bằng lúc đầu. Sau khi mất electron, hãy xét lại phần điện tích còn dư.']],
+      ['Hút nhau, −2 × 10⁻⁶ C',
+        ['Đẩy nhau, −2 × 10⁻⁶ C', 'Bạn đã đổi đơn vị đúng. Hãy nhìn lại hai dấu − và + để chọn chiều lực.'],
+        ['Hút nhau, −2 × 10⁻³ C', 'Bạn đã xác định đúng lực hút. Tiền tố μ là một phần triệu, còn m là một phần nghìn.']],
+    ],
+  },
+  '30/12': {
+    math: [
+      ['2',
+        ['−2', 'Tích phân của −x là số âm trên đoạn này. Diện tích cần lấy độ lớn.'],
+        ['4', 'Miền có đáy 2 và chiều cao 2 nhưng chỉ chiếm nửa hình chữ nhật.']],
+      ['13/2',
+        ['5/2', 'Bạn đã trừ hai phần. Khi tìm diện tích, hãy cộng độ lớn hai miền hai phía trục Ox.'],
+        ['9/2', 'Đây là phần từ x = 2 đến x = 5. Còn một tam giác dưới Ox từ 0 đến 2.']],
+      ['5/2',
+        ['3/2', 'Hãy tách tại x = 1 rồi đổi dấu phần tích phân bên dưới Ox.'],
+        ['2', 'Tam giác bên phải có diện tích 2. Cộng thêm phần từ x = 0 đến x = 1.']],
+    ],
+    physics: [
+      ['Còn 1/4',
+        ['Còn 1/2', 'Ở mẫu số của công thức Coulomb, khoảng cách được bình phương.'],
+        ['Tăng 4 lần', 'Khoảng cách nằm dưới mẫu nên khi hai điện tích xa nhau hơn, lực yếu đi.']],
+      ['Sang trái',
+        ['Sang phải', 'Chỉ đảo chiều so với E khi điện tích thử âm.'],
+        ['Chưa đủ dữ kiện', 'Dấu của q và hướng E đã đủ để xác định hướng lực.']],
+      ['6 × 10⁻⁴ N, sang trái',
+        ['6 × 10⁻⁴ N, sang phải', 'Độ lớn đã đúng. Lực lên điện tích âm ngược chiều điện trường.'],
+        ['0,6 N, sang trái', 'Hướng đã đúng. Đổi μC sang C bằng cách nhân với 10⁻⁶.']],
+    ],
+  },
+  '31/12': {
+    math: [
+      ['4/3',
+        ['2/3', 'Miền đối xứng qua trục Oy. 2/3 chỉ là diện tích từ 0 đến 1.'],
+        ['−4/3', 'Thử x = 0. Đường y = 1 ở phía trên đường y = x² nên lấy 1 trừ x².']],
+      ['2',
+        ['0', 'Hai đường đổi vị trí tại 0. Lấy hàm trên trừ hàm dưới riêng cho từng nửa.'],
+        ['1', 'Bạn đã tính một nửa miền. Cộng thêm nửa còn lại trên [−1, 0].']],
+      ['1/6',
+        ['1/2', 'Tích phân của x chỉ tính phần từ đường thẳng tới Ox. Cần trừ phần dưới đường y = x².'],
+        ['−1/6', 'Thử x = 1/2 để xem x hay x² lớn hơn, rồi viết lại hiệu.']],
+    ],
+    physics: [
+      ['10 μC',
+        ['2,5 μC', 'Q bằng điện dung nhân hiệu điện thế. Kiểm tra lại phép tính với 5 và 2.'],
+        ['10 C', 'Điện dung đang tính bằng μF nên nhân với vôn sẽ cho μC.']],
+      ['24 C',
+        ['0,4 C', 'Cường độ đã tính bằng ampe thì thời gian phải tính bằng giây.'],
+        ['24 000 C', 'Dòng điện ghi theo mA. Hãy đổi 200 mA sang A trước khi nhân.']],
+      ['12 μC và 4 μA',
+        ['12 μC và 36 μA', 'Dòng điện là điện lượng đi qua trong mỗi giây. Chia điện lượng cho thời gian.'],
+        ['12 C và 4 A', 'Tụ chỉ có điện dung 2 μF. Giữ tiền tố μ khi nhân với V và chia cho s.']],
+    ],
+  },
+  '01/01': {
+    math: [
+      ['16',
+        ['20', 'Chiều dài đoạn từ 1 tới 5 là 5 − 1.'],
+        ['64', 'Đề đã cho diện tích S bằng 4. Không cần bình phương diện tích.']],
+      ['9',
+        ['18', 'Diện tích tam giác vuông bằng một nửa tích hai cạnh góc vuông.'],
+        ['27', 'Nguyên hàm của x² là x³/3. Kiểm tra lại hệ số 1/3.']],
+      ['8/3',
+        ['2', 'x là cạnh của hình vuông. Trước khi lấy tích phân, tính diện tích của mỗi lát cắt.'],
+        ['8', 'Lấy đạo hàm của x³ được 3x². Hãy chia x³ cho 3 khi tìm nguyên hàm.']],
+    ],
+    physics: [
+      ['1 A',
+        ['1,5 A', 'Cả cụm nối tiếp mới được đặt vào 9 V. Hãy cộng hai điện trở trước.'],
+        ['3 A', 'Cả hai điện trở đều nằm trên đường đi của dòng điện. Dùng điện trở toàn mạch.']],
+      ['4 Ω',
+        ['16 Ω', 'Phép cộng trực tiếp dùng khi nối tiếp. Với hai nhánh song song, hãy cộng các nghịch đảo.'],
+        ['0,25 Ω', 'Bạn vừa tính 1/R. Lấy nghịch đảo một lần nữa để ra R.']],
+      ['2 Ω và 3 A',
+        ['9 Ω và 2/3 A', 'Hai điện trở mắc song song. R tương đương phải nhỏ hơn 3 Ω.'],
+        ['2 Ω và 2 A', 'Bạn đã tìm dòng qua nhánh 3 Ω. Dòng chính bằng tổng dòng qua cả hai nhánh.']],
+    ],
+  },
+  '02/01': {
+    math: [
+      ['12π',
+        ['6π', 'Bán kính là 2. Khi tính diện tích hình tròn, cần bình phương bán kính.'],
+        ['12', 'Diện tích lát cắt là πr². Kiểm tra hệ số phía trước tích phân.']],
+      ['7π/3',
+        ['4π/3', 'Khi khai triển (x + 1)² còn có số hạng 2x.'],
+        ['3π/2', 'Bạn vừa lấy tích phân của bán kính. Hãy bình phương x + 1 trước.']],
+      ['8π/3',
+        ['2π', 'Mỗi lát cắt là hình tròn bán kính x. Hãy tích phân πx².'],
+        ['8/3', 'Kết quả đã có tích phân của x². Còn hệ số π của diện tích hình tròn.']],
+    ],
+    physics: [
+      ['180 J',
+        ['3 J', '3 là công suất theo W, tức số joule trong một giây. Cần tính cho cả phút.'],
+        ['10 800 J', 'Một phút bằng 60 s. 3 600 s là một giờ.']],
+      ['Theo chiều kim đồng hồ',
+        ['Ngược chiều kim đồng hồ', 'Dấu ⊗ chỉ hướng đi xa mắt. Đặt ngón cái hướng vào trang.'],
+        ['Tỏa thẳng ra từ dây', 'Quanh dây thẳng dài, các đường sức từ là những đường tròn.']],
+      ['Ngược chiều kim đồng hồ, B còn 1/2',
+        ['Theo chiều kim đồng hồ, B còn 1/2', 'Đặt ngón cái tay phải theo chiều dòng điện đi ra khỏi mặt giấy, hướng về mắt.'],
+        ['Ngược chiều kim đồng hồ, B còn 1/4', 'Từ trường dây thẳng dài tỉ lệ với 1/r. Kiểm tra xem có cần bình phương r không.']],
+    ],
+  },
+  '03/01': {
+    math: [
+      ['Độ dịch chuyển −12 m, quãng đường 12 m',
+        ['Cả hai đều −12 m', 'Vận tốc âm thể hiện chiều đi. Quãng đường luôn không âm.'],
+        ['Cả hai đều 12 m', 'Độ dịch chuyển giữ dấu của vận tốc khi vật đi một chiều.']],
+      ['9 m',
+        ['6 m', '6 m/s là vận tốc ở giây thứ 3. Để tìm quãng đường hãy tính diện tích dưới đồ thị vận tốc.'],
+        ['18 m', 'Vận tốc tăng từ 0 đến 6 m/s. Diện tích dưới đồ thị là diện tích tam giác.']],
+      ['Độ dịch chuyển 3 m, quãng đường 5 m',
+        ['Cả hai đều 3 m', 'Vận tốc đổi dấu tại giây thứ 1. Quãng đường cần cộng độ lớn của từng đoạn.'],
+        ['Độ dịch chuyển 5 m, quãng đường 3 m', 'Độ lớn độ dịch chuyển không thể vượt quãng đường. Kiểm tra lại thứ tự hai kết quả.']],
+    ],
+    physics: [
+      ['0 N',
+        ['BIℓ', 'BIℓ là giá trị lớn nhất khi dây vuông góc với B. Ở đây dây song song với B.'],
+        ['Cần biết I mới tính được', 'Khi sin α = 0, tích bằng 0 với mọi cường độ dòng điện.']],
+      ['Hướng xuống',
+        ['Hướng lên', 'Hạt dương chịu lực hướng lên. Đổi dấu điện tích thì chiều lực cũng đổi.'],
+        ['Sang phải', 'Lực từ khác 0 luôn vuông góc với vận tốc của hạt.']],
+      ['0,3 N khi vuông góc, 0 N khi song song',
+        ['30 N khi vuông góc, 0 N khi song song', 'Độ dài trong công thức tính bằng mét. Hãy đổi 20 cm sang m.'],
+        ['0 N khi vuông góc, 0,3 N khi song song', 'So sánh sin 90° và sin 0° để biết trường hợp nào có lực lớn nhất.']],
+    ],
+  },
+  '04/01': {
+    math: [
+      ['80 lít',
+        ['20 lít', '20 lít là lượng chảy ra. Đề hỏi phần còn lại trong bể.'],
+        ['120 lít', 'Nước chảy ra làm thể tích giảm. Kiểm tra lại dấu của tốc độ thay đổi.']],
+      ['Sai, bơm thêm 6 lít',
+        ['Đúng, bơm thêm 360 lít', 'Tốc độ được tính theo phút. Hãy đổi 90 giây về phút trước khi nhân.'],
+        ['Sai, bơm thêm 4 lít', '90 giây gồm một phút và thêm nửa phút nữa.']],
+      ['Sai, bể có 17 lít',
+        ['Đúng, bể có 12 lít', '12 lít chỉ là phần bơm thêm. Đọc lại lượng nước ban đầu.'],
+        ['Sai, bể có 26 lít', 'Tốc độ 7 lít/phút chỉ có ở phút thứ 3. Tích phân giúp cộng lượng bơm khi tốc độ thay đổi.']],
+    ],
+    physics: [
+      ['1 mWb',
+        ['0 Wb', 'Góc trong công thức đo giữa B và pháp tuyến. Khi B vuông góc mặt vòng, nó song song pháp tuyến.'],
+        ['0,1 Wb', 'Một xentimét vuông bằng 10⁻⁴ m². Cần bình phương hệ số đổi độ dài.']],
+      ['Ngược chiều kim đồng hồ',
+        ['Theo chiều kim đồng hồ', 'Từ thông hướng ra đang giảm. Vòng dây cần tạo từ trường hướng ra để chống lại sự giảm.'],
+        ['Không có dòng cảm ứng', 'Mạch đã kín và từ thông đang thay đổi. Dùng định luật Lenz để chọn chiều.']],
+      ['2 V',
+        ['0,02 V', 'Đó là suất điện động của một vòng. Trong cuộn có 100 vòng.'],
+        ['2 000 V', 'Độ biến thiên từ thông là 4 mWb. Hãy đổi mWb sang Wb bằng cách chia cho 1 000.']],
+    ],
+  },
+};
 
-  const storageKeys = {
-    starts: 'toan-ly-starts',
-    progress: 'toan-ly-progress',
-    chapter: 'physics-ch3-progress',
-  };
+// The same question bank powers the lesson and the student's retry list.
+const lessonPractice = (() => {
+  const letters = ['A', 'B', 'C'];
 
-  function readStorage(key) {
-    try {
-      const data = JSON.parse(localStorage.getItem(key));
-      return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
-    } catch {
-      $('#storage-error').hidden = false;
-      return {};
-    }
+  function questionSet(day, subject) {
+    const date = studyCalendar.dayInfo(day.date).date;
+    const note = subject === 'math' ? mathNotes[date] : physicsNotes[date];
+    const session = day[subject];
+    const entries = [...note.drills, [session.question, session.answer]];
+    return entries.map(([prompt, solution], index) => {
+      const [correct, ...mistakes] = practiceChoices[date][subject][index];
+      const choices = [[correct, ''], ...mistakes];
+      // Keep choice order stable when the student leaves and returns.
+      const offset = (prompt.length + index + day.date.charCodeAt(9)) % choices.length;
+      const order = choices.map((_, position) => (position + offset) % choices.length);
+      return { id: day.date + '-' + subject + '-' + index, prompt, solution, choices, order };
+    });
   }
 
-  function saveChanges(group, changes) {
-    const key = storageKeys[group];
-    const next = { ...readStorage(key), ...changes };
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-      state[group] = group === 'starts' ? readStarts() : next;
-    } catch {
-      $('#storage-error').hidden = false;
-      Object.assign(state[group], changes);
-    }
+  function status(answers, id) {
+    const selected = answers[id];
+    if (selected === 0) return 'correct';
+    if (selected === 1 || selected === 2) return 'retry';
+    return 'new';
   }
 
-  function readStarts() {
-    const saved = readStorage(storageKeys.starts);
-    const starts = {};
-    for (const { date } of studyWeek) {
-      starts[date] = startChoices.includes(saved[date]) ? saved[date] : startDefault;
+  function pending(answers) {
+    const items = [];
+    for (const day of studyWeek) {
+      for (const subject of Object.keys(studyCalendar.subjects)) {
+        questionSet(day, subject).forEach((question, index) => {
+          if (status(answers, question.id) === 'retry') {
+            items.push({ day, subject, index });
+          }
+        });
+      }
     }
-    return starts;
+    return items;
   }
 
-  const starts = readStarts();
-  const state = {
-    starts,
-    progress: readStorage(storageKeys.progress),
-    chapter: readStorage(storageKeys.chapter),
-    day: onOpen(starts),
-    week: 0,
-    filter: 'all',
-    library: '10',
-  };
+  function initialIndex(questions, answers) {
+    const first = questions.findIndex(item => status(answers, item.id) !== 'correct');
+    return first === -1 ? 0 : first;
+  }
+
+  function feedback(item, answers) {
+    const result = status(answers, item.id);
+    if (result === 'new') return '';
+    const correct = result === 'correct';
+    const detail = correct ? item.solution : item.choices[answers[item.id]][1];
+    return `<div class="feedback ${result}" role="status">
+      <strong>${correct ? 'Chính xác' : 'Thử lại nhé'}</strong>
+      <p>${detail}</p>
+    </div>`;
+  }
+
+  function render(day, subject, answers, requestedIndex, reviewing = false) {
+    const questions = questionSet(day, subject);
+    const index = Number.isInteger(requestedIndex) && questions[requestedIndex]
+      ? requestedIndex : initialIndex(questions, answers);
+    const current = questions[index];
+    const result = status(answers, current.id);
+    const states = questions.map(q => status(answers, q.id));
+    const solved = states.filter(s => s === 'correct').length;
+    const labels = { new: 'chưa làm', retry: 'cần ôn', correct: 'đã đúng' };
+    const next = (index + 1) % questions.length;
+    const nav = states.map((s, i) => `<button type="button" data-question="${i}"
+        class="${s}" aria-label="Câu ${i + 1}, ${labels[s]}" aria-pressed="${index === i}">
+        ${i + 1}${s === 'correct' ? drawIcon('check') : ''}
+      </button>`).join('');
+    const buttons = current.order.map((value, slot) => {
+      const selected = answers[current.id] === value;
+      return `<button type="button" class="choice${selected ? ' ' + result : ''}" data-answer="${value}"
+          aria-pressed="${selected}" ${result === 'correct' ? 'aria-disabled="true" tabindex="-1"' : ''}>
+        <span>${letters[slot]}</span>${current.choices[value][0]}
+        ${selected ? drawIcon(result === 'correct' ? 'check' : 'close') : ''}
+      </button>`;
+    });
+    const remaining = reviewing ? pending(answers).length : 0;
+    const context = reviewing
+      ? studyCalendar.subjects[subject] + ' · ' + studyCalendar.dayInfo(day.date).date
+      : 'Đúng ' + solved + '/' + questions.length + ' câu';
+    let action = '';
+    if (reviewing && result === 'correct' && remaining) {
+      action = `<button type="button" class="text-link" data-next-review>Câu sai tiếp theo (${remaining})${drawIcon('arrow')}</button>`;
+    } else if (solved === questions.length) {
+      action = '<span class="quiz-finished">' + drawIcon('check') + 'Đúng cả 3 câu</span>';
+    } else if (result === 'correct') {
+      const target = states[next] === 'correct' ? initialIndex(questions, answers) : next;
+      action = `<button type="button" class="text-link" data-question="${target}">Sang câu ${target + 1}${drawIcon('arrow')}</button>`;
+    }
+    const solution = result === 'correct'
+      ? `<button class="text-link" type="button" data-retry>Làm lại câu này</button>`
+      : `<details class="solution"><summary>Xem lời giải ${drawIcon('chevron')}</summary><p>${current.solution}</p></details>`;
+    return `<div class="quiz-top" data-current-question="${index}">
+        <div><h3>${reviewing ? 'Sửa câu sai' : 'Tự luyện'}</h3><small>${context}</small></div>
+        <div class="quiz-nav" role="group" aria-label="Chọn câu">${nav}</div>
+      </div>
+      <h4 class="prompt" tabindex="-1">Câu ${index + 1}. ${current.prompt}</h4>
+      <div class="choices">${buttons.join('')}</div>
+      ${feedback(current, answers)}
+      <div class="quiz-actions">${solution}${action}</div>
+      ${reviewing && !remaining && result === 'correct'
+        ? '<p class="quiz-finished" role="status">' + drawIcon('check') + 'Đã sửa hết câu sai trong tuần</p>' : ''}
+      ${solved === questions.length ? '<button type="button" class="btn finish-lesson" data-finish></button>' : ''}`;
+  }
+
+  return { questionSet, status, pending, initialIndex, render };
+})();
+
+// A study block keeps its deadline even if a video, another tab or a locked phone
+// suspends this page. No time is deducted while a block is paused.
+const studyTimer = (() => {
+  const storageKey = 'toan-ly-clock-v1';
+  const minute = 60_000;
+  const { dayInfo, subjects, pause, duration } = studyCalendar;
+
+  function lengthOf(subject) {
+    return (subject === 'break' ? pause : duration) * minute;
+  }
+
+  function restore(value, now) {
+    if (!value || !studyWeek.some(day => day.date === value.date)) return null;
+    if (!['math', 'physics', 'break'].includes(value.subject)) return null;
+    const limit = lengthOf(value.subject);
+    if (value.until === null) {
+      return Number.isInteger(value.left) && value.left > 0 && value.left <= limit ? value : null;
+    }
+    if (!Number.isSafeInteger(value.until)) return null;
+    if (value.until > now + limit || value.until < now - 12 * 60 * minute) return null;
+    return value;
+  }
+
+  function getPosition(block, now) {
+    const remaining = Math.max(0, block.until === null ? block.left : block.until - now);
+    const paused = block.until === null;
+    if (block.subject === 'break' || !remaining) return { remaining, paused };
+    const day = studyWeek.find(item => item.date === block.date);
+    const steps = day[block.subject].steps;
+    const elapsed = lengthOf(block.subject) - remaining;
+    let end = 0;
+    for (const [index, [minutes]] of steps.entries()) {
+      end += minutes * minute;
+      if (elapsed < end) return { remaining, paused, index, stepLeft: end - elapsed };
+    }
+    return { remaining, paused };
+  }
+
+  function format(ms) {
+    const total = Math.ceil(ms / 1000);
+    return [Math.floor(total / 60), total % 60].map(part => String(part).padStart(2, '0')).join(':');
+  }
+
+  function mount({ read, write, openLesson, confirmAction }) {
+    const root = document.querySelector('#study-clock');
+    const counter = root.querySelector('[data-countdown]');
+    const caption = root.querySelector('[data-clock-caption]');
+    const status = root.querySelector('[data-clock-status]');
+    const pauseButton = root.querySelector('[data-clock-pause]');
+    const nextButton = root.querySelector('[data-clock-next]');
+    const backButton = root.querySelector('[data-clock-open]');
+    const baseTitle = document.title;
+    let block = restore(read(storageKey), Date.now());
+    let interval;
+    let lastPhase = '';
+
+    function highlight(position) {
+      document.querySelectorAll('[data-study-step]').forEach(row => {
+        const active = block && row.dataset.lesson === block.date + '-' + block.subject
+          && Number(row.dataset.studyStep) === position?.index;
+        row.classList.toggle('now-studying', Boolean(active));
+      });
+      document.querySelectorAll('[data-timer-start]').forEach(button => {
+        const selected = block && button.dataset.timerStart === block.subject
+          && button.dataset.date === block.date;
+        const label = selected && position?.remaining
+          ? 'Xem đồng hồ' : 'Bấm giờ ' + duration + ' phút';
+        button.querySelector('span').textContent = label;
+      });
+    }
+
+    function draw() {
+      if (!block) return;
+      const position = getPosition(block, Date.now());
+      const { remaining, paused, index, stepLeft } = position;
+      const done = remaining === 0;
+      const resting = block.subject === 'break';
+      const subject = resting ? 'Nghỉ' : subjects[block.subject];
+      const phase = [block.date, block.subject, index, paused, done].join('/');
+      const time = format(remaining);
+      if (counter.textContent !== time) {
+        counter.textContent = time;
+        document.title = (done ? 'Đã hết giờ' : (paused ? 'Tạm dừng · ' : '') + time) + ' · ' + subject;
+      }
+      if (index !== undefined && !paused) {
+        const hint = 'Bước ' + (index + 1) + '/4 · ' + format(stepLeft);
+        if (caption.textContent !== hint) caption.textContent = hint;
+      }
+      if (phase === lastPhase) return;
+      lastPhase = phase;
+      root.hidden = false;
+      root.dataset.subject = block.subject;
+      backButton.querySelector('b').textContent = subject + ' · ' + dayInfo(block.date).date;
+      backButton.setAttribute('aria-label', 'Về bài ' + (resting ? 'Vật lý' : subject) + ' ngày ' + dayInfo(block.date).date);
+      pauseButton.hidden = done;
+      const label = paused ? 'Tiếp tục' : 'Tạm dừng';
+      pauseButton.innerHTML = drawIcon(paused ? 'play' : 'pause') + '<span>' + label + '</span>';
+      pauseButton.setAttribute('aria-label', label + ' đồng hồ');
+      pauseButton.title = label;
+      nextButton.hidden = !done || block.subject === 'physics';
+      nextButton.textContent = resting ? 'Mở bài Lý' : 'Nghỉ ' + pause + ' phút';
+      if (done) {
+        clearInterval(interval);
+        caption.textContent = resting ? 'Hết giờ nghỉ' : 'Hết ' + duration + ' phút';
+      } else if (paused) {
+        caption.textContent = 'Đang tạm dừng';
+      } else if (resting) {
+        caption.textContent = 'Tiếp theo là Vật lý';
+      }
+      const phaseLabel = !paused && index !== undefined ? 'Bước ' + (index + 1) + ' trên 4' : caption.textContent;
+      status.textContent = subject + ' · ' + phaseLabel;
+      highlight(position);
+    }
+
+    function sync(value) {
+      clearInterval(interval);
+      block = restore(value, Date.now());
+      lastPhase = '';
+      root.hidden = !block;
+      counter.textContent = '';
+      if (!block) {
+        document.title = baseTitle;
+        status.textContent = '';
+        highlight();
+        return;
+      }
+      if (block.until > Date.now()) interval = setInterval(draw, 500);
+      draw();
+    }
+
+    function change(value) {
+      write(storageKey, value);
+      sync(value);
+    }
+
+    async function begin(date, subject) {
+      if (block && getPosition(block, Date.now()).remaining > 0) {
+        if (block.date === date && block.subject === subject) {
+          root.scrollIntoView({ block: 'nearest' });
+          pauseButton.focus({ preventScroll: true });
+          return true;
+        }
+        const previous = block;
+        const accepted = await confirmAction('Chuyển buổi học?',
+          'Đồng hồ hiện tại sẽ dừng để bắt đầu ' + subjects[subject] + ' ngày ' + dayInfo(date).date + '.', 'Bắt đầu buổi mới');
+        if (!accepted || block !== previous) return false;
+      }
+      change({ date, subject, until: Date.now() + lengthOf(subject) });
+      root.scrollIntoView({ block: 'nearest' });
+      return true;
+    }
+
+    pauseButton.addEventListener('click', () => {
+      if (!block) return;
+      const now = Date.now();
+      const { remaining, paused } = getPosition(block, now);
+      if (!remaining) return draw();
+      const { date, subject } = block;
+      change(paused ? { date, subject, until: now + remaining } : { date, subject, until: null, left: remaining });
+    });
+
+    root.querySelector('[data-clock-stop]').addEventListener('click', async () => {
+      if (block && getPosition(block, Date.now()).remaining) {
+        const previous = block;
+        const accepted = await confirmAction('Dừng đồng hồ?',
+          'Bạn có thể bấm giờ lại từ đầu hoặc tiếp tục làm các bước còn lại theo tốc độ của mình.', 'Dừng');
+        if (!accepted || block !== previous) return;
+      }
+      change(null);
+    });
+
+    backButton.addEventListener('click', () => {
+      if (block) openLesson(block.date, block.subject === 'break' ? 'physics' : block.subject);
+    });
+
+    nextButton.addEventListener('click', () => {
+      if (!block || getPosition(block, Date.now()).remaining) return;
+      const { date, subject } = block;
+      if (subject === 'math') begin(date, 'break');
+      if (subject === 'break') {
+        change(null);
+        openLesson(date, 'physics');
+      }
+    });
+
+    window.addEventListener('storage', event => {
+      if (event.key === storageKey || event.key === null) sync(read(storageKey));
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) draw();
+    });
+    window.addEventListener('pageshow', draw);
+    sync(block);
+    return { begin, refresh: () => highlight(block && getPosition(block, Date.now())) };
+  }
+
+  return { mount, getPosition, restore, format };
+})();
+
+// Link and card markup shared by the weekly plan, resource library and course.
+const studyMaterials = (() => {
+  const { dayInfo, slots, range, subjects, topicLinks, pageLabel } = studyCalendar;
 
   const linkIcons = { video: 'Video', pdf: 'Tài liệu', exercise: 'Bài tập', answer: 'Lời giải' };
   function resource([kind, title, url], primary = false) {
@@ -1640,45 +2687,60 @@ const drawIcon = (() => {
   }
 
   function bookRows() {
-    return Object.entries(notebooks).map(([grade, { file, title, pages }]) => `
+    return Object.entries(notebooks).map(([grade, { file, title, pages, downloadURL }]) => `
       <div class="book-row">
-        <a href="${file}" target="_blank" rel="noopener" class="book-open" title="Mở PDF lớp ${grade}">
+        <a href="${file}" target="_blank" rel="noopener noreferrer" class="book-open" title="Mở PDF lớp ${grade}">
           <span class="grade g${grade}">${grade}</span>
           <span><strong>${title}</strong><small>Lớp ${grade} · PDF · ${pages} trang</small></span>
         </a>
-        <a class="icon-btn" href="${file}" download="Vat-ly-${grade}.pdf" aria-label="Tải PDF lớp ${grade}" title="Tải PDF lớp ${grade}">
+        <a class="icon-btn" href="${downloadURL || file}" download="Vat-ly-${grade}.pdf" aria-label="Tải PDF lớp ${grade}" title="Tải PDF lớp ${grade}">
           ${drawIcon('download')}
         </a>
       </div>`).join('');
   }
 
-  function mathLesson(day) {
-    const { date } = dayInfo(day.date);
-    const note = mathNotes[date];
-    const chooser = mathLinks[date].map(([kind, name, url]) => [
+  function driveHelp(day, subject) {
+    const links = subject === 'math' ? mathLinks[dayInfo(day.date).date]
+      : day.physics.topics.flatMap(topicLinks);
+    const files = links.filter(([, , url]) => url.startsWith('https://drive.google.com/'));
+    if (!files.length) return '';
+    const chooser = files.map(([kind, name, url]) => [
       kind, name, 'https://accounts.google.com/AccountChooser?continue=' + encodeURIComponent(url),
     ]);
-    return `<section class="notes">
-      <h3>Học ngay trên trang</h3>
-      <p>${note.rule}</p>
-      <div class="example"><h4>Ví dụ có lời giải</h4><p>${note.example}</p></div>
-      <h4>Thử làm trước khi mở đáp án</h4>
-      ${note.drills.map(([problem, answer]) => `
-        <details class="drill"><summary>${problem}${drawIcon('chevron')}</summary><p>${answer}</p></details>
-      `).join('')}
-      <details class="drive-help">
-        <summary>Drive yêu cầu quyền truy cập?${drawIcon('chevron')}</summary>
-        <p>Chọn tệp bên dưới rồi đăng nhập bằng tài khoản Google đã được cấp quyền học Toán.</p>
-        ${resourceRow(chooser)}
-      </details>
-    </section>`;
+    return `<details class="drive-help">
+      <summary>Drive yêu cầu quyền truy cập?${drawIcon('chevron')}</summary>
+      <p>Chọn tệp để mở với tài khoản Google được cấp quyền. Bạn cũng có thể học ví dụ và làm cả ba câu ngay trên trang.</p>
+      ${resourceRow(chooser)}
+    </details>`;
   }
 
-  function selfTest(session) {
-    return `<div class="quiz">
-      <h4>Bài tự kiểm tra</h4><p>${session.question}</p>
-      <details class="solution"><summary>Xem lời giải ${drawIcon('chevron')}</summary><p>${session.answer}</p></details>
-    </div>`;
+  function referenceTable(rows) {
+    if (!rows) return '';
+    const lines = rows.map(([name, ...items]) =>
+      `<tr><th scope="row">${name}</th>${items.map(item => `<td>${item}</td>`).join('')}</tr>`);
+    return `<table class="lesson-reference">${lines.join('')}</table>`;
+  }
+
+  function lessonNotes(day, subject) {
+    const { date } = dayInfo(day.date);
+    const note = subject === 'math' ? mathNotes[date] : physicsNotes[date];
+    const formulas = note.formula.split(/\s+·\s+/).map(value => {
+      const formula = value.replace('∫<sub>a</sub><sup>b</sup>', '<span class="integral">∫<sub>a</sub><sup>b</sup></span>');
+      return `<span>${formula}</span>`;
+    });
+    return `<section class="notes">
+      <h3>${note.title}</h3>
+      <p>${note.rule}</p>
+      ${referenceTable(note.reference)}
+      <div class="formula">${formulas.join('')}</div>
+      <details class="solution primer">
+        <summary>${note.primer[0]}${drawIcon('chevron')}</summary>
+        <p>${note.primer[1]}</p>
+      </details>
+      <div class="example"><h4>Ví dụ có lời giải</h4><p>${note.example}</p></div>
+      <p class="tip">${note.tip}</p>
+      <button class="text-link to-quiz" type="button" data-go-quiz>Luyện 3 câu ${drawIcon('arrow')}</button>
+    </section>`;
   }
 
   function guidedPractice(session) {
@@ -1691,7 +2753,84 @@ const drawIcon = (() => {
     ]);
   }
 
-  function lessonCard(day, subject) {
+  function stepInstructions(session, text) {
+    if (!session.pages) return text;
+    // Each reference belongs to the assigned reading or the practice sheet.
+    const linkedPages = text.replace(/(?:lớp (1[012]) )?trang (\d+)(?: lớp (1[012]))?/gi,
+      (label, before, number, after) => {
+        const page = Number(number);
+        const reading = session.pages.find(([, first, last = first]) => page >= first && page <= last);
+        const grade = before || after || reading?.[0] || session.practice?.[0];
+        if (!grade || page > notebooks[grade].pages) return label;
+        const [, , url] = pageLink([grade, page]);
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="Mở PDF lớp '
+          + grade + ' trang ' + page + '">' + label + '</a>';
+      });
+    return linkedPages.replace(/\bbuổi (\d+)\b/gi, (label, number) => {
+      if (!session.topics.includes(Number(number))) return label;
+      const [, , url] = topicLinks(Number(number))[0];
+      return '<a href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="Xem video '
+        + label + '">' + label + '</a>';
+    });
+  }
+
+  function stepList(day, subject, steps) {
+    const key = day.date + '-' + subject;
+    const name = subjects[subject] + ' ' + dayInfo(day.date).date;
+    const items = day[subject].steps.map(([minutes, text], index) => {
+      const id = key + '-' + index;
+      return `<li data-lesson="${key}" data-study-step="${index}">
+        <label>
+          <input type="checkbox" data-step="${id}" aria-label="Đã làm bước ${index + 1} · ${name}" ${steps[id] ? 'checked' : ''}>
+          <strong>${minutes} phút</strong><span>${stepInstructions(day[subject], text)}</span>
+        </label>
+      </li>`;
+    });
+    return `<ol class="study-steps">${items.join('')}</ol>`;
+  }
+
+  function paperQuestions(day, subject) {
+    const questions = lessonPractice.questionSet(day, subject);
+    return '<ol class="paper-questions">' + questions.map(q => `<li>${q.prompt}</li>`).join('') + '</ol>';
+  }
+
+  function worksheet(day) {
+    const date = dayInfo(day.date);
+    const sections = Object.entries(subjects).map(([subject, label]) =>
+      `<h2>${label} · ${day[subject].title}</h2>${paperQuestions(day, subject)}`);
+    return `<h1>Phiếu tự luyện · ${date.label}, ${date.full}</h1>
+      <p>Họ tên ............................................................ &nbsp; Lớp ..................</p>
+      ${sections.join('')}
+      <p>Để tự chấm, mở lịch ngày ${date.date} và chọn Tự luyện ở từng môn.</p>`;
+  }
+
+  function lessonFiles(day, subject) {
+    const printButton = `<button class="btn" type="button" data-print-sheet>${drawIcon('printer')}In phiếu 2 môn</button>`;
+    if (subject === 'math') {
+      return `<section class="extras">
+        <h3>Video và tài liệu Toán · ${dayInfo(day.date).date}</h3>
+        ${resourceRow(mathLinks[dayInfo(day.date).date], true)}
+        <h3>Phiếu tự làm trên giấy</h3>
+        ${paperQuestions(day, subject)}
+        <div class="links">
+          ${printButton}
+          <button class="text-link to-quiz" type="button" data-go-quiz>Tự chấm 3 câu ${drawIcon('arrow')}</button>
+        </div>
+        ${driveHelp(day, subject)}
+      </section>`;
+    }
+    const session = day.physics;
+    return `<section class="extras">
+      <h3>Đọc trong tập Vật lý</h3>
+      ${resourceRow(session.pages.map(pageLink))}
+      ${guidedPractice(session)}
+      <div class="links">${printButton}</div>
+      ${session.topics.map(topicSection).join('')}
+      ${driveHelp(day, subject)}
+    </section>`;
+  }
+
+  function lessonCard(day, subject, state) {
     const session = day[subject];
     const name = subjects[subject];
     const key = `${day.date}-${subject}`;
@@ -1700,13 +2839,14 @@ const drawIcon = (() => {
     const links = subject === 'math'
       ? mathLinks[dayInfo(day.date).date]
       : [topicLinks(session.topics[0])[0], ...session.pages.map(pageLink)];
-    const resources = session.topics
-      ? `<section class="extras"><h3>Video, phiếu và bài tập theo chủ đề</h3>
-          ${session.topics.map(topicSection).join('')}</section>` : '';
-    return `<article class="session panel ${subject}" aria-label="${name}">
+    const sections = { read: 'Bài học', practice: 'Tự luyện', files: 'Học liệu' };
+    const tabs = Object.entries(sections).map(([value, label]) => `
+      <button type="button" data-part="${value}" aria-pressed="${value === 'read'}"
+        aria-controls="${subject}-${value}">${label}</button>`).join('');
+    return `<article class="session panel ${subject}" data-subject="${subject}" aria-label="${name}">
       <div class="session-meta">
         <div class="subject"><span class="subject-icon">${drawIcon(subject)}</span>${name}</div>
-        <span class="time">${drawIcon('clock')}${range(time)}</span>
+        <span class="time">${drawIcon('clock')}<span data-time="${subject}">${range(time)}</span></span>
         <label class="check">
           <input type="checkbox" data-done="${key}" aria-label="Hoàn thành ${name} ${dayInfo(day.date).date}" ${done ? 'checked' : ''}>
           <span>${done ? 'Đã xong' : 'Hoàn thành'}</span>
@@ -1717,18 +2857,716 @@ const drawIcon = (() => {
       <div class="session-actions">
         ${resourceRow(links, true)}
         <button class="more" data-toggle="${subject}" aria-controls="plan-${subject}" aria-expanded="false">
-          <span>${subject === 'math' ? 'Học tại đây' : 'Chi tiết'}</span>${drawIcon('chevron')}
+          <span>Học tại đây</span>${drawIcon('chevron')}
         </button>
       </div>
       <div class="plan" id="plan-${subject}" hidden>
-        ${subject === 'math' ? mathLesson(day) : ''}
-          <h3>Cách học trong 75 phút</h3>
-        <ol>${session.steps.map(([min, text]) => `<li><strong>${min} phút</strong><span>${text}</span></li>`).join('')}</ol>
-        ${guidedPractice(session)}
-        ${selfTest(session)}
-        ${resources}
+        <div class="plan-heading">
+          <button type="button" class="step-trigger" data-show-steps aria-controls="steps-${subject}" aria-expanded="false">
+            Kế hoạch <span data-step-count></span>${drawIcon('chevron')}
+          </button>
+          <button class="btn timer-start" type="button" data-timer-start="${subject}" data-date="${day.date}">
+            ${drawIcon('timer')}<span>Bấm giờ ${studyCalendar.duration} phút</span>
+          </button>
+        </div>
+        <div class="steps-wrap" id="steps-${subject}" hidden>${stepList(day, subject, state.steps)}</div>
+        <div class="lesson-nav" role="group" aria-label="Nội dung buổi ${name}">${tabs}</div>
+        <div id="${subject}-read" data-section="read">${lessonNotes(day, subject)}</div>
+        <section class="quiz" id="${subject}-practice" data-section="practice" hidden></section>
+        <div id="${subject}-files" data-section="files" hidden>${lessonFiles(day, subject)}</div>
       </div>
     </article>`;
+  }
+
+  return { lessonCard, resource, resourceRow, topicSection, pageLink, bookRows, worksheet };
+})();
+
+// A single index powers grade filters and accent-insensitive searches.
+const studyLibrary = (() => {
+  const { resourceRow, bookRows, pageLink } = studyMaterials;
+  const { dayInfo, topicLinks } = studyCalendar;
+  const groups = { 10: 'Lý 10', 11: 'Lý 11', 12: 'Lý 12', math: 'Toán', course: 'Chương 3' };
+  const topics = {
+    10: ['force', 'power'],
+    11: ['charge', 'coulomb', 'field', 'voltage', 'cap', 'current', 'ohm', 'source', 'energy'],
+    12: ['12-1', '12-2', '12-3'],
+  };
+  const names = { plan: 'Lịch Toán gốc', courses: 'Bảng các khóa học', physics: 'Tài liệu gốc Chương 3' };
+
+  function words(value) {
+    return value.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
+  function normalize(value) {
+    return words(value).normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+      .replace(/\bcu ?long\b/g, 'coulomb')
+      .replace(/\blo ?ren ?xo\b/g, 'lorentz')
+      .replace(/\bvec ?tor?\b/g, 'vecto')
+      .replace(/\bom\b/g, 'ohm')
+      .replace(/\bfa ?ra ?day\b/g, 'faraday')
+      .replace(/\blen xo\b/g, 'lenz');
+  }
+
+  function hasPhrase(text, phrase) {
+    return (' ' + text + ' ').includes(' ' + phrase + ' ');
+  }
+
+  function bookLinks(grade) {
+    const book = notebooks[grade];
+    const links = [['pdf', 'Mở PDF lớp ' + grade, book.file]];
+    if (grade === '10') {
+      links.push(['exercise', 'Bài tập và đáp án · tr. 4', book.file + '#page=4']);
+    } else {
+      links.push(['exercise', 'Phiếu tự luyện · tr. 7', book.file + '#page=7']);
+      links.push(['answer', 'Đáp án · tr. 8', book.file + '#page=8']);
+    }
+    return links;
+  }
+
+  function buildIndex() {
+    const entries = [];
+    const keywords = {
+      force: 'đổi đơn vị hợp lực',
+      charge: 'đổi đơn vị mA μC electron',
+      '12-2': 'lực Lorentz',
+      '12-3': 'định luật Faraday định luật Lenz',
+    };
+    for (const [grade, ids] of Object.entries(topics)) {
+      entries.push({
+        group: grade, book: true, title: notebooks[grade].title, links: bookLinks(grade),
+        terms: 'Vật lý lớp ' + grade + ' sách mang lên lớp',
+      });
+      for (const id of ids) {
+        const day = studyWeek.find(item => item.physics.topics.includes(id));
+        entries.push({
+          group: grade, title: topicNames[id], links: topicLinks(id), day, subject: 'physics',
+          terms: 'Vật lý lớp ' + grade + ' ' + (keywords[id] || ''),
+        });
+      }
+    }
+
+    for (const day of studyWeek) {
+      const { date, label } = dayInfo(day.date);
+      entries.push({
+        group: 'math', title: label + ' ' + date + ' · ' + day.math.title,
+        links: mathLinks[date], day, subject: 'math',
+        terms: 'Tích phân ' + mathNotes[date].title + ' ' + day.math.goal,
+      });
+    }
+    chapterGroups.forEach((ids, week) => {
+      ids.forEach(id => entries.push({
+        group: 'course', sessionId: id, title: 'Buổi ' + id + ' · ' + chapterNames[id], links: topicLinks(id), week,
+        terms: 'Vật lý 12 tuần ' + (week + 1) + ' ' + weeks[week].title,
+      }));
+    });
+    return entries.map(item => {
+      const labels = item.links.map(([type, label]) => type + ' ' + label).join(' ');
+      const raw = words([groups[item.group], item.title, item.terms, labels].join(' '));
+      return { ...item, raw, terms: normalize(raw), titleKey: normalize(item.title) };
+    });
+  }
+
+  const catalog = buildIndex();
+
+  function search(query) {
+    const date = query.trim().match(/^(\d{1,2})[\/-](\d{1,2})$/);
+    if (date) {
+      const label = date.slice(1).map(part => part.padStart(2, '0')).join('/');
+      const day = studyWeek.find(item => dayInfo(item.date).date === label);
+      if (!day) return [];
+      const math = catalog.find(item => item.day === day && item.subject === 'math');
+      const physics = {
+        group: 'physics', subject: 'physics', day,
+        title: dayInfo(day.date).label + ' ' + label + ' · ' + day.physics.title,
+        links: [topicLinks(day.physics.topics[0])[0], ...day.physics.pages.map(pageLink)],
+      };
+      return [math, physics];
+    }
+    const text = normalize(query).replace(/^(?:buoi|bai|b)\s*(\d+)\b/, 'buoi $1');
+    if (!text) return [];
+    const grade = text.match(/\b(?:(?:vat )?ly(?: lop)?|lop) *(10|11|12)\b/);
+    const phrase = grade ? text.replace(grade[0], '').trim().replace(/ +/g, ' ') : text;
+    const session = phrase.match(/^buoi (\d+)\b/);
+    const candidates = catalog.filter(item => {
+      if (grade && item.group !== grade[1] && !(grade[1] === '12' && item.group === 'course')) return false;
+      return !session || item.sessionId === Number(session[1]);
+    });
+    if (!phrase) return candidates;
+
+    // A Vietnamese phrase can have distinct meanings after removing tone marks.
+    // Prefer the user's spelling when possible, then allow unaccented aliases.
+    const spelling = words(query);
+    const exact = candidates.filter(item => hasPhrase(item.raw, spelling));
+    const matches = exact.length ? exact : candidates.filter(item => hasPhrase(item.terms, phrase));
+    if (!matches.length) {
+      const tokens = phrase.split(' ');
+      return candidates.filter(item => tokens.every(token => hasPhrase(item.terms, token)));
+    }
+    return matches.sort((a, b) => Number(hasPhrase(b.titleKey, phrase)) - Number(hasPhrase(a.titleKey, phrase)));
+  }
+
+  function entry(item, searchResult = false) {
+    const groupName = groups[item.group] || studyCalendar.subjects[item.subject];
+    const caption = searchResult ? `<small>${groupName}</small>` : '';
+    let lesson = item.day ? `<button type="button" class="text-link" data-read="${item.day.date}"
+        data-subject="${item.subject}">Học tại đây${drawIcon('arrow')}</button>` : '';
+    if (item.sessionId) {
+      lesson = `<button type="button" class="text-link" data-session="${item.sessionId}">
+        Mở tuần ${item.week + 1}${drawIcon('arrow')}</button>`;
+    }
+    return `<div class="topic">
+      ${caption}
+      <div class="topic-heading"><h3>${item.title}</h3>${lesson}</div>
+      ${resourceRow(item.links, item.book)}
+    </div>`;
+  }
+
+  function content(group) {
+    const rows = catalog.filter(item => item.group === group);
+    if (group !== 'course') return rows.map(item => entry(item)).join('');
+    return weeks.map((week, index) => `
+      <details class="collection" ${index === 0 ? 'open' : ''}>
+        <summary><span>Tuần ${index + 1} · ${week.title}</span>${drawIcon('chevron')}</summary>
+        ${rows.filter(row => row.week === index).map(row => entry(row)).join('')}
+      </details>`).join('');
+  }
+
+  function mount(root, openLesson, openSession) {
+    let group = '10';
+    const tabs = Object.entries(groups).map(([key, label]) =>
+      `<button type="button" data-library="${key}" aria-pressed="${key === group}">${label}</button>`).join('');
+    const sourcesList = Object.entries(sources).map(([key, href]) =>
+      `<a href="${href}" target="_blank" rel="noopener noreferrer">${names[key]}${drawIcon('out')}</a>`).join('');
+    root.innerHTML = `
+      <div class="page-head"><h1>Kho học liệu</h1></div>
+      <div class="dashboard">
+        <section class="panel library-main" aria-label="Tra cứu học liệu">
+          <div class="find-resources">
+            ${drawIcon('search')}
+            <input type="search" id="find-lesson" aria-label="Tìm trong kho học liệu" maxlength="100"
+              autocomplete="off" placeholder="Tìm bài, ngày học, số buổi…">
+            <button type="button" class="icon-btn" id="clear-find" aria-label="Xóa tìm kiếm" hidden>${drawIcon('close')}</button>
+          </div>
+          <div class="filters" role="group" aria-label="Chọn bộ học liệu">${tabs}</div>
+          <p role="status" id="result-count"></p>
+          <div id="library-list">${content(group)}</div>
+        </section>
+        <aside>
+          <section class="panel book-panel"><h2>${drawIcon('folder')}Tài liệu mang lên lớp</h2>${bookRows()}</section>
+          <section class="panel sources"><h2>Nguồn tham khảo</h2>${sourcesList}</section>
+        </aside>
+      </div>`;
+
+    const field = root.querySelector('#find-lesson');
+    const reset = root.querySelector('#clear-find');
+    const results = root.querySelector('#library-list');
+    const status = root.querySelector('#result-count');
+    const filters = root.querySelector('.filters');
+    function update() {
+      const query = field.value.trim();
+      reset.hidden = !field.value;
+      filters.hidden = !!query;
+      if (!query) {
+        status.textContent = '';
+        results.innerHTML = content(group);
+        return;
+      }
+      const matches = search(query);
+      status.textContent = matches.length ? matches.length + ' kết quả trong toàn bộ kho' : 'Chưa tìm thấy bài phù hợp.';
+      results.innerHTML = matches.length ? matches.map(item => entry(item, true)).join('')
+        : '<p>Thử tìm “buổi 22”, “điện tích” hoặc “29/12”.</p>';
+    }
+
+    field.addEventListener('input', update);
+    reset.addEventListener('click', () => {
+      field.value = '';
+      update();
+      field.focus();
+    });
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-library]');
+      if (!button) return;
+      group = button.dataset.library;
+      for (const tab of filters.querySelectorAll('[data-library]')) tab.setAttribute('aria-pressed', tab === button);
+      update();
+    });
+    results.addEventListener('click', event => {
+      const session = event.target.closest('[data-session]');
+      if (session) openSession(Number(session.dataset.session));
+      const button = event.target.closest('[data-read]');
+      if (button) openLesson(button.dataset.read, button.dataset.subject, 'read');
+    });
+  }
+
+  return { mount, search };
+})();
+
+// One starting point, one drawing exercise and one worked self-check per topic.
+const weekGuides = [
+  {
+    page: [12, 1],
+    idea: 'Kim la bàn đặt gần nam châm sẽ xoay. Chiều mà đầu Bắc của kim chỉ khi cân bằng cho biết chiều từ trường tại đó.',
+    drawing: 'Vẽ một nam châm thẳng. Ở ngoài nam châm, thêm mũi tên đi từ cực Bắc đến cực Nam rồi vẽ kim la bàn tại hai điểm.',
+    prompt: 'Quay một nam châm để hai cực Bắc đối diện nhau. Hai nam châm hút hay đẩy? Nếu đổi một đầu thành cực Nam thì sao?',
+    solution: 'Hai cực cùng tên đẩy nhau. Đổi một đầu thành cực Nam thì hai cực khác tên hút nhau.',
+  },
+  {
+    page: [12, 1],
+    idea: 'Nắm dây thẳng bằng tay phải, ngón cái chỉ chiều dòng điện. Các ngón khum chỉ chiều đường sức từ. Với dây rất dài, B tỉ lệ với I/r.',
+    drawing: 'Vẽ hai mặt cắt dây với dòng đi ra ⊙ và đi vào ⊗ mặt giấy. Thêm các vòng tròn đồng tâm và chiều mũi tên.',
+    prompt: 'Cảm ứng từ của dây thẳng dài là 6 μT tại điểm cách dây 4 cm. Giữ nguyên dòng điện và dời ra 12 cm thì B bằng bao nhiêu?',
+    solution: 'Khoảng cách gấp 3 nên B giảm 3 lần. Giá trị mới là 6 × 4/12 = 2 μT.',
+  },
+  {
+    page: [12, 3],
+    idea: 'Lực từ lên hạt có độ lớn |q|vB sin α. Góc α nằm giữa vận tốc và từ trường. Đổi dấu điện tích làm đổi chiều lực nếu các điều kiện khác giữ nguyên.',
+    drawing: 'Vẽ vận tốc sang phải và từ trường hướng vào giấy. Xác định lực lên hạt dương, sau đó đổi thành hạt âm.',
+    prompt: 'Hạt mang điện bay song song với đường sức từ. Khi tăng tốc độ gấp đôi, lực từ có tăng gấp đôi không?',
+    solution: 'Góc bằng 0° hoặc 180° nên sin α bằng 0. Lực từ vẫn bằng 0 N. Nếu hạt bay vuông góc với B thì lực mới tăng gấp đôi khi tốc độ tăng gấp đôi.',
+  },
+  {
+    page: [12, 4],
+    idea: 'Qua một vòng phẳng trong từ trường đều, Φ = BS cos α. Đo α từ đường vuông góc với mặt vòng. Từ thông biến thiên tạo ra suất điện động cảm ứng.',
+    drawing: 'Vẽ cùng một vòng dây ở hai tư thế. Lần lượt cho B vuông góc, rồi song song với mặt vòng. Vẽ cả pháp tuyến.',
+    prompt: 'B = 0,5 T song song với mặt vòng có diện tích 20 cm². Từ thông qua vòng là bao nhiêu?',
+    solution: 'B vuông góc với pháp tuyến nên cos 90° = 0. Từ thông bằng 0 Wb dù B khác 0.',
+  },
+  {
+    first: 41,
+    page: [12, 4, 5],
+    idea: 'Trên đồ thị từ thông theo thời gian, đoạn ngang cho suất điện động bằng 0. Đoạn thẳng càng dốc thì |e| càng lớn. Nhớ nhân số vòng nếu Φ tính cho một vòng.',
+    drawing: 'Vẽ đồ thị Φ tăng đều, nằm ngang rồi giảm đều. Dùng e = −NΔΦ/Δt để ghi dấu suất điện động bên dưới mỗi đoạn.',
+    prompt: 'Từ thông mỗi vòng của cuộn 20 vòng tăng đều từ 2 đến 5 mWb trong 0,03 s. Tính |e|.',
+    solution: 'ΔΦ = 3 mWb = 0,003 Wb. Độ lớn suất điện động là 20 × 0,003 / 0,03 = 2 V.',
+  },
+  {
+    page: [12, 2],
+    idea: 'Đoạn dây thẳng trong từ trường đều chịu lực F = BIℓ sin α. Đổi chiều I hoặc B làm lực đảo chiều. Đổi đồng thời cả hai thì lực giữ chiều cũ.',
+    drawing: 'Vẽ một đoạn dây mang dòng sang phải trong từ trường hướng vào trang. Vẽ lực từ trước và sau khi đảo chiều dòng.',
+    prompt: 'Dây dài 30 cm mang dòng điện 2 A đặt vuông góc với từ trường đều 0,4 T. Lực từ bằng bao nhiêu?',
+    solution: 'Đổi 30 cm = 0,3 m. Góc 90° cho sin α = 1, do đó F = 0,4 × 2 × 0,3 = 0,24 N.',
+  },
+  {
+    page: [12, 1],
+    idea: 'Với vòng dây, khum các ngón tay phải theo chiều dòng điện. Ngón cái cho hướng B ở tâm. Quy tắc này cũng dùng để tìm chiều từ trường trong ống dây.',
+    drawing: 'Vẽ dây thẳng, vòng dây và ống dây. Trên từng hình, ghi rõ chiều dòng điện và một mũi tên B tại điểm đang xét.',
+    prompt: 'Nhìn thẳng vào vòng dây và thấy dòng chạy theo chiều kim đồng hồ. B ở tâm hướng về phía bạn hay ra xa?',
+    solution: 'Khum các ngón tay phải theo chiều kim đồng hồ. Ngón cái hướng vào trang giấy nên từ trường ở tâm hướng ra xa bạn.',
+  },
+  {
+    page: [12, 3],
+    idea: 'Nếu chỉ có lực từ và v vuông góc với B đều, hạt chuyển động tròn. Lực luôn vuông góc với vận tốc nên chỉ làm đổi hướng chuyển động.',
+    drawing: 'Vẽ quỹ đạo tròn. Tại hai vị trí, đặt v tiếp tuyến và lực từ hướng vào tâm. Đổi dấu điện tích và vẽ lại từ vị trí xuất phát.',
+    prompt: 'Với cùng một hạt bay vuông góc từ trường ở tốc độ không đổi, tăng B gấp đôi thì bán kính quỹ đạo thay đổi thế nào?',
+    solution: 'Từ |q|vB = mv²/r suy ra r = mv/(|q|B). Khi B gấp đôi thì bán kính còn một nửa.',
+  },
+  {
+    page: [12, 4, 5],
+    idea: 'Theo định luật Lenz, dòng điện cảm ứng có chiều sao cho từ trường của nó chống lại sự biến thiên từ thông ban đầu. Xét tăng hay giảm trước khi dùng quy tắc tay phải.',
+    drawing: 'Vẽ một vòng kín với B đi vào trang. Tách hai trường hợp B tăng và B giảm, rồi vẽ chiều dòng cảm ứng ở mỗi hình.',
+    prompt: 'Từ thông đi vào trang qua một vòng kín đang tăng về độ lớn. Dòng cảm ứng có chiều nào khi nhìn vào trang?',
+    solution: 'Từ trường cảm ứng phải hướng ra để chống lại sự tăng. Ngón cái tay phải hướng ra, các ngón khum ngược chiều kim đồng hồ.',
+  },
+  {
+    page: [12, 6],
+    idea: 'Máy phát biến cơ năng thành điện năng nhờ cảm ứng điện từ. Khi khung dây quay đều trong từ trường đều quanh trục vuông góc với B, từ thông qua khung biến thiên tuần hoàn.',
+    drawing: 'Vẽ một khung quay trong từ trường. So sánh lúc pháp tuyến song song với B và lúc vuông góc với B. Đánh dấu thời điểm từ thông đổi nhanh nhất.',
+    prompt: 'Suất điện động xoay chiều hình sin có tần số 50 Hz. Trong 0,1 s có bao nhiêu chu kì? Mỗi chu kì dài bao lâu?',
+    solution: 'Có 50 chu kì mỗi giây, nên trong 0,1 s có 5 chu kì. Chu kì T = 1/50 = 0,02 s = 20 ms.',
+  },
+];
+
+// The foundation week starts on Tuesday. Reuse its evening hours by weekday,
+// while keeping the Monday=0 progress keys from the original ten-week plan.
+const studyCourse = (() => {
+  const { dayInfo, range, startDefault } = studyCalendar;
+  const { pageLink, resourceRow, topicSection } = studyMaterials;
+  const filters = { all: 'Tất cả', lesson: 'Học bài', practice: 'Luyện tập' };
+
+  function dailyTasks(week) {
+    const [lesson, practice, recap] = tasks[week];
+    const guide = weekGuides[week];
+    const sessions = chapterGroups[week];
+    const ids = guide.first ? [guide.first, ...sessions.filter(id => id !== guide.first)] : sessions;
+    const plan = [
+      [lesson, 0],
+      [['practice', 30, 'Vẽ lại hình và giải thích', guide.drawing], 0],
+      [practice, 1],
+      [['practice', 45, 'Chữa bài ' + chapterNames[ids[1] || ids[0]].toLowerCase(),
+        'Làm lại một câu sai trên giấy. So từng bước với lời giải và khoanh chỗ đầu tiên làm khác.'], 1],
+      [['practice', 60, 'Học bù và luyện thêm',
+        'Hoàn thành phần còn thiếu. Nếu đã theo kịp, chọn một ví dụ rồi tự giải trước khi xem video.'], 2],
+      [recap, 3],
+      [['practice', 30, 'Tự kiểm tra cuối tuần', guide.prompt], ids.length - 1],
+    ];
+    return plan.map(([[type, minutes, title, goal], slot], index) => {
+      const date = studyWeek[index].date;
+      const day = (new Date(date).getUTCDay() + 6) % 7;
+      return {
+        key: week + '-' + day, date, day, type, minutes, title, goal,
+        topic: ids[Math.min(slot, ids.length - 1)],
+      };
+    });
+  }
+
+  const plans = weeks.map((_, index) => dailyTasks(index));
+
+  function taskMarkup(task, week, state, expanded) {
+    const { key, day, type, title, goal, topic } = task;
+    const guide = weekGuides[week];
+    const label = dayInfo(task.date).label;
+    const extra = chapterGroups[week].filter(id => id !== topic);
+    const intro = type === 'lesson' ? `<p class="course-note">${guide.idea}</p>` : '';
+    const solution = day === 0 ? `<details class="solution">
+      <summary>Xem đáp án ${drawIcon('chevron')}</summary><p>${guide.solution}</p>
+    </details>` : '';
+    const otherLinks = extra.length ? `<details class="extra-sessions">
+      <summary>Buổi khác trong tuần (${extra.length}) ${drawIcon('chevron')}</summary>
+      ${extra.map(topicSection).join('')}
+    </details>` : '';
+    return `<div class="course-task">
+      <input type="checkbox" data-task="${key}" aria-label="Hoàn thành ${label} · ${title}" ${state.chapter[key] ? 'checked' : ''}>
+      <details ${expanded ? 'open' : ''}>
+        <summary>
+          <span><small>${label} · <span data-course-time="${key}"></span></small>
+          <strong>${title}</strong><span>${goal}</span></span>
+          ${drawIcon('chevron')}
+        </summary>
+        ${solution}
+        <div class="topic">
+          <h4>Buổi ${topic} · ${chapterNames[topic]}</h4>
+          ${resourceRow([...studyCalendar.topicLinks(topic), pageLink(guide.page)], true)}
+        </div>
+        ${intro}
+        ${otherLinks}
+      </details>
+    </div>`;
+  }
+
+  function mount(root, { state, saveTask, clearProgress, lastWeek, saveWeek }) {
+    const incomplete = plans.findIndex(plan => plan.some(task => !state.chapter[task.key]));
+    let week = Number.isInteger(lastWeek) && plans[lastWeek] ? lastWeek : Math.max(0, incomplete);
+    let filter = 'all';
+    const buttons = weeks.map((item, index) => `<button data-week="${index}">
+      <span>Tuần ${index + 1} <small data-count="${index}"></small></span><b>${item.title}</b>
+    </button>`);
+    const options = weeks.map((item, index) => `<option value="${index}">Tuần ${index + 1} · ${item.title}</option>`);
+    root.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1>Chương 3 · Từ trường</h1>
+          <p class="subtitle">10 tuần sau khi ôn nền · Giờ bắt đầu theo lịch từng thứ</p>
+        </div>
+        <button class="btn" id="reset-chapter">Đặt lại tiến độ 10 tuần</button>
+      </div>
+      <div class="course-layout">
+        <div class="panel week-list" role="group" aria-label="Chọn tuần">
+          <h2>Tiến độ <span id="course-count"></span></h2>
+          <select aria-label="Chọn tuần học" id="week-select">${options.join('')}</select>
+          ${buttons.join('')}
+        </div>
+        <section class="panel course-main" aria-labelledby="week-title">
+          <h2 id="week-title"></h2>
+          <div class="filters" role="group" aria-label="Loại nhiệm vụ">
+            ${Object.entries(filters).map(([key, title]) => `<button data-filter="${key}">${title}</button>`).join('')}
+          </div>
+          <div id="tasks"></div>
+        </section>
+      </div>`;
+
+    const picker = root.querySelector('#week-select');
+    const reset = root.querySelector('#reset-chapter');
+    const list = root.querySelector('#tasks');
+
+    function updateProgress() {
+      let total = 0;
+      plans.forEach((plan, index) => {
+        const count = plan.filter(task => state.chapter[task.key]).length;
+        total += count;
+        root.querySelector(`[data-count="${index}"]`).textContent = count + '/7';
+        picker.options[index].textContent = 'Tuần ' + (index + 1) + ' · ' + weeks[index].title + ' (' + count + '/7)';
+      });
+      root.querySelector('#course-count').textContent = total + '/70';
+      reset.disabled = total === 0;
+      for (const box of list.querySelectorAll('[data-task]')) box.checked = Boolean(state.chapter[box.dataset.task]);
+    }
+
+    function updateTimes() {
+      for (const task of plans[week]) {
+        const label = list.querySelector(`[data-course-time="${task.key}"]`);
+        if (!label) continue;
+        const start = state.starts[task.date] ?? startDefault;
+        label.textContent = range([start, start + task.minutes]);
+      }
+    }
+
+    function showTasks(topic) {
+      const visible = plans[week].filter(task => filter === 'all' || filter === task.type);
+      const first = visible.find(task => task.topic === topic)
+        || visible.find(task => !state.chapter[task.key]) || visible[0];
+      root.querySelector('#week-title').textContent = 'Tuần ' + (week + 1) + ' · ' + weeks[week].title;
+      list.innerHTML = visible.map(task => taskMarkup(task, week, state, task === first)).join('');
+      picker.value = String(week);
+      for (const button of root.querySelectorAll('[data-week]')) {
+        button.setAttribute('aria-pressed', Number(button.dataset.week) === week);
+      }
+      for (const button of root.querySelectorAll('[data-filter]')) {
+        button.setAttribute('aria-pressed', button.dataset.filter === filter);
+      }
+      updateTimes();
+    }
+
+    function chooseWeek(value, topic) {
+      week = Number(value);
+      saveWeek(week);
+      showTasks(topic);
+    }
+
+    function showSession(topic) {
+      const target = chapterGroups.findIndex(ids => ids.includes(topic));
+      if (target < 0) return;
+      filter = 'all';
+      chooseWeek(target, topic);
+      const item = list.querySelector('.course-task > details[open]');
+      item.querySelector('summary').focus({ preventScroll: true });
+      item.scrollIntoView({ block: 'start' });
+    }
+
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button === reset) clearProgress();
+      if (button.dataset.week) chooseWeek(button.dataset.week);
+      if (button.dataset.filter) {
+        filter = button.dataset.filter;
+        showTasks();
+      }
+    });
+    picker.addEventListener('change', () => chooseWeek(picker.value));
+    list.addEventListener('change', event => {
+      const box = event.target.closest('[data-task]');
+      if (!box) return;
+      saveTask(box.dataset.task, box.checked);
+      updateProgress();
+    });
+    showTasks();
+    updateProgress();
+    return { updateProgress, updateTimes, showSession };
+  }
+
+  return { mount, dailyTasks };
+})();
+
+// Classic scripts allow opening the study folder directly, including offline.
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const {
+    startDefault, startChoices, subjects, pause, dayInfo, clock, slots, range, onOpen,
+    lessonHash, pageLabel, makeICS,
+  } = studyCalendar;
+
+  const { lessonCard, bookRows } = studyMaterials;
+  let course;
+  const storageKeys = {
+    starts: 'toan-ly-starts',
+    progress: 'toan-ly-progress',
+    chapter: 'physics-ch3-progress',
+    steps: 'toan-ly-steps',
+    answers: 'toan-ly-practice-v1',
+    theme: 'toan-ly-appearance',
+    courseView: 'physics-ch3-view',
+  };
+
+  function readStorage(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key));
+      return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+    } catch {
+      $('#storage-error').hidden = false;
+      return {};
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      $('#storage-error').hidden = false;
+      return false;
+    }
+  }
+
+  function saveChanges(group, changes) {
+    const key = storageKeys[group];
+    const next = { ...readStorage(key), ...changes };
+    if (writeStorage(key, next)) {
+      state[group] = group === 'starts' ? readStarts() : next;
+    } else {
+      Object.assign(state[group], changes);
+    }
+  }
+
+  function readStarts() {
+    const saved = readStorage(storageKeys.starts);
+    const starts = {};
+    for (const { date } of studyWeek) {
+      starts[date] = startChoices.includes(saved[date]) ? saved[date] : startDefault;
+    }
+    return starts;
+  }
+
+  // Reading position belongs to the tab. Completed work is shared between tabs.
+  function readViews() {
+    try {
+      const views = JSON.parse(sessionStorage.getItem('toan-ly-view-v1'));
+      return views && typeof views === 'object' && !Array.isArray(views) ? views : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function viewFor(subject) {
+    const key = studyWeek[state.day].date + '-' + subject;
+    const view = state.views[key];
+    return view && typeof view === 'object' ? view : {};
+  }
+
+  function rememberView(subject, changes) {
+    const key = studyWeek[state.day].date + '-' + subject;
+    state.views[key] = { ...viewFor(subject), ...changes };
+    try {
+      sessionStorage.setItem('toan-ly-view-v1', JSON.stringify(state.views));
+    } catch {
+      // The current tab can still keep the view in memory.
+    }
+  }
+
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme(preference) {
+    const dark = typeof preference === 'boolean' ? preference : systemTheme.matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const button = $('#theme');
+    button.setAttribute('aria-pressed', dark);
+    button.title = dark ? 'Tắt chế độ tối' : 'Bật chế độ tối';
+    button.innerHTML = drawIcon(dark ? 'sun' : 'moon');
+    $('meta[name="theme-color"]').content = dark ? '#10201c' : '#146350';
+  }
+
+  const starts = readStarts();
+  const state = {
+    starts,
+    progress: readStorage(storageKeys.progress),
+    chapter: readStorage(storageKeys.chapter),
+    steps: readStorage(storageKeys.steps),
+    answers: readStorage(storageKeys.answers),
+    views: readViews(),
+    day: onOpen(starts),
+  };
+
+  function quizFor(subject) {
+    return $('#plan-' + subject + ' .quiz');
+  }
+
+  function updateReview() {
+    const count = lessonPractice.pending(state.answers).length;
+    $('#review').hidden = !count;
+    $('#review-title').textContent = 'Làm lại ' + count + ' câu sai';
+  }
+
+  function updateFinish(subject) {
+    const key = studyWeek[state.day].date + '-' + subject;
+    const finish = quizFor(subject)?.querySelector('[data-finish]');
+    if (!finish) return;
+    if (!state.progress[key]) finish.textContent = 'Hoàn thành buổi ' + subjects[subject];
+    else if (subject === 'math') finish.textContent = 'Sang bài Vật lý';
+    else if (state.day + 1 < studyWeek.length) finish.textContent = 'Sang ngày tiếp theo';
+    else finish.textContent = 'Xem lộ trình Vật lý';
+  }
+
+  function updateQuiz(subject, index) {
+    const quiz = quizFor(subject);
+    const reviewing = quiz.hasAttribute('data-reviewing');
+    quiz.innerHTML = lessonPractice.render(studyWeek[state.day], subject, state.answers, index, reviewing);
+    updateFinish(subject);
+  }
+
+  function showSteps(subject, visible) {
+    $('#steps-' + subject).hidden = !visible;
+    $('#plan-' + subject + ' [data-show-steps]').setAttribute('aria-expanded', visible);
+  }
+
+  function choosePart(subject, part, index) {
+    const panel = $('#plan-' + subject);
+    for (const button of panel.querySelectorAll('[data-part]')) {
+      button.setAttribute('aria-pressed', button.dataset.part === part);
+    }
+    for (const section of panel.querySelectorAll('[data-section]')) {
+      section.hidden = section.dataset.section !== part;
+    }
+    if (part === 'practice') updateQuiz(subject, index);
+    else quizFor(subject).removeAttribute('data-reviewing');
+  }
+
+  function focusQuestion(subject) {
+    const quiz = quizFor(subject);
+    quiz.querySelector('.prompt').focus({ preventScroll: true });
+    quiz.scrollIntoView({ block: 'nearest' });
+  }
+
+  function showQuestion(subject, index, reviewing = false) {
+    quizFor(subject).toggleAttribute('data-reviewing', reviewing);
+    choosePart(subject, 'practice', index);
+    rememberView(subject, { part: 'practice', question: index });
+    focusQuestion(subject);
+  }
+
+  function answerQuestion(subject, button) {
+    const day = studyWeek[state.day];
+    const index = Number(quizFor(subject).querySelector('[data-current-question]').dataset.currentQuestion);
+    const question = lessonPractice.questionSet(day, subject)[index];
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    const reset = button.hasAttribute('data-retry');
+    const answer = reset ? null : Number(button.dataset.answer);
+    saveChanges('answers', { [question.id]: answer });
+    rememberView(subject, { question: index });
+    updateQuiz(subject, index);
+    updateReview();
+    updateSteps();
+    const quiz = quizFor(subject);
+    if (reset) {
+      focusQuestion(subject);
+      return;
+    }
+    const selected = quiz.querySelector('[aria-pressed="true"].choice');
+    selected.focus({ preventScroll: true });
+    quiz.querySelector('.feedback').scrollIntoView({ block: 'nearest' });
+  }
+
+  function updateSteps() {
+    const day = studyWeek[state.day];
+    for (const subject of Object.keys(subjects)) {
+      const key = day.date + '-' + subject;
+      const panel = $('#plan-' + subject);
+      if (!panel) continue;
+      const steps = panel.querySelectorAll('[data-step]');
+      let completed = 0;
+      for (const step of steps) {
+        step.checked = Boolean(state.steps[step.dataset.step]);
+        if (step.checked) completed++;
+      }
+      panel.querySelector('[data-step-count]').textContent = completed + '/' + steps.length;
+      const answered = lessonPractice.questionSet(day, subject)
+        .filter(q => lessonPractice.status(state.answers, q.id) !== 'new').length;
+      let label = 'Học tại đây';
+      if (state.progress[key]) label = 'Ôn lại';
+      else if (completed) label = 'Học tiếp · ' + completed + '/' + steps.length;
+      else if (answered) label = 'Học tiếp';
+      $(`.${subject} .more span`).textContent = panel.hidden ? label : 'Thu gọn';
+      updateFinish(subject);
+    }
   }
 
   function renderDays() {
@@ -1757,6 +3595,7 @@ const drawIcon = (() => {
       button.querySelector('.day-done').hidden = !completed;
       button.classList.toggle('partial', completed === 1);
     }
+    updateReview();
     const total = counts.math + counts.physics;
     $('#progress-count').innerHTML = `<b>${total}</b><span> / 14 buổi</span>`;
     $('#progress').value = total;
@@ -1765,35 +3604,115 @@ const drawIcon = (() => {
       <span class="${id}"><i class="dot"></i>${name}<b>${counts[id]}/7</b></span>`).join('');
   }
 
-  function renderAgenda() {
+  function refreshTimes() {
+    course?.updateTimes();
     const day = studyWeek[state.day];
     const times = slots(state.starts[day.date]);
+    for (const node of document.querySelectorAll('[data-time]')) {
+      node.textContent = range(times[node.dataset.time]);
+    }
+    const note = $('#agenda .next-day');
+    if (!note) return;
     const end = times.physics[1];
-    const note = end >= 1440
-      ? `<p class="next-day">(+1) Kết thúc lúc ${clock(end)} ngày ${dayInfo(nextDate(day.date)).date}.</p>` : '';
-    $('#agenda').innerHTML = `
+    note.hidden = end < 1440;
+    note.textContent = note.hidden ? '' : '(+1) Kết thúc lúc ' + clock(end) + ' ngày ' + dayInfo(nextDate(day.date)).date + '.';
+  }
+
+  function renderAgenda() {
+    const day = studyWeek[state.day];
+    const agenda = $('#agenda');
+    if (agenda.dataset.date === day.date) return;
+    agenda.dataset.date = day.date;
+    agenda.innerHTML = `
       <h2 class="sr-only">${dayInfo(day.date).label}, ${dayInfo(day.date).date}</h2>
-      ${lessonCard(day, 'math')}
+      ${lessonCard(day, 'math', state)}
       <div class="break">${drawIcon('cup')}Nghỉ ${pause} phút</div>
-      ${lessonCard(day, 'physics')}
-      ${note}`;
+      ${lessonCard(day, 'physics', state)}
+      <p class="next-day" hidden></p>`;
     document.querySelectorAll('[data-day]').forEach((button, index) => {
       button.setAttribute('aria-pressed', index === state.day);
     });
+    for (const subject of Object.keys(subjects)) {
+      const view = viewFor(subject);
+      const part = ['practice', 'files'].includes(view.part) ? view.part : 'read';
+      choosePart(subject, part, view.question);
+      showSteps(subject, Boolean(view.steps));
+      if (view.expanded) setPlan(subject, true);
+    }
+    refreshTimes();
+    updateSteps();
+    timer.refresh();
   }
 
   function nextDate(date) {
     return new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10);
   }
 
-  function togglePlan(subject) {
-    const panel = $('#plan-' + subject);
-    panel.hidden = !panel.hidden;
+  function setPlan(subject, expanded) {
+    rememberView(subject, { expanded });
+    $('#plan-' + subject).hidden = !expanded;
     for (const button of document.querySelectorAll(`[data-toggle="${subject}"]`)) {
-      button.setAttribute('aria-expanded', !panel.hidden);
+      button.setAttribute('aria-expanded', expanded);
     }
-    const label = subject === 'math' ? 'Học tại đây' : 'Chi tiết';
-    $(`.${subject} .more span`).textContent = panel.hidden ? label : 'Thu gọn';
+    updateSteps();
+  }
+
+  function openLesson(date, subject, mode = 'steps', question) {
+    const hash = '#ngay-' + date;
+    if (!inFrame) {
+      if ($('#schedule').hidden) history.pushState(null, '', hash);
+      else history.replaceState(null, '', hash);
+    }
+    showPage(hash);
+    revealLesson(subject, mode, question);
+  }
+
+  function revealLesson(subject, mode, question) {
+    setPlan(subject, true);
+    showSteps(subject, mode === 'steps');
+    rememberView(subject, { steps: mode === 'steps' });
+    if (mode === 'review') {
+      showQuestion(subject, question, true);
+      return;
+    }
+    const panel = $('#plan-' + subject);
+    if (mode === 'steps') {
+      const current = panel.querySelector('.now-studying input');
+      const next = panel.querySelector('[data-step]:not(:checked)');
+      const target = current || next || panel.querySelector('[data-show-steps]');
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'center' });
+    } else {
+      choosePart(subject, 'read');
+      rememberView(subject, { part: 'read' });
+      const title = $('.session.' + subject + ' .lesson-title');
+      title.focus({ preventScroll: true });
+      title.closest('article').scrollIntoView({ block: 'start' });
+    }
+  }
+
+  function finishLesson(subject) {
+    const day = studyWeek[state.day];
+    const key = day.date + '-' + subject;
+    if (!state.progress[key]) {
+      setDone(key, true);
+    } else if (subject === 'math') {
+      openLesson(day.date, 'physics', 'read');
+    } else if (state.day + 1 < studyWeek.length) {
+      openLesson(studyWeek[state.day + 1].date, 'math', 'read');
+    } else {
+      if (!inFrame) history.pushState(null, '', '#chuong-3');
+      showPage('#chuong-3');
+    }
+  }
+
+  function setDone(key, done) {
+    saveChanges('progress', { [key]: done });
+    const input = $(`[data-done="${key}"]`);
+    input.checked = done;
+    input.nextElementSibling.textContent = done ? 'Đã xong' : 'Hoàn thành';
+    renderProgress();
+    updateSteps();
   }
 
   function renderPreview() {
@@ -1823,7 +3742,7 @@ const drawIcon = (() => {
     const target = $('#all-days').checked ? studyWeek : [studyWeek[state.day]];
     saveChanges('starts', Object.fromEntries(target.map(day => [day.date, minutes])));
     $('#time-dialog').close();
-    renderAgenda();
+    refreshTimes();
   }
 
   function exportCalendar() {
@@ -1837,7 +3756,12 @@ const drawIcon = (() => {
     setTimeout(() => URL.revokeObjectURL(anchor.href), 10000);
   }
 
-  function printWeek() {
+  function preparePrint() {
+    if ($('#schedule').hidden) return;
+    if ($('#schedule').classList.contains('print-sheet')) {
+      $('#print-week').innerHTML = studyMaterials.worksheet(studyWeek[state.day]);
+      return;
+    }
     const rows = studyWeek.map(day => {
       const { label, date } = dayInfo(day.date);
       const times = slots(state.starts[day.date]);
@@ -1853,132 +3777,42 @@ const drawIcon = (() => {
     </table><p>Giờ Việt Nam · Nghỉ 15 phút giữa hai buổi. (+1) là giờ của ngày tiếp theo.</p>`;
   }
 
-  const libraryTabs = { 10: 'Lý 10', 11: 'Lý 11', 12: 'Lý 12', math: 'Toán', course: 'Chương 3' };
-
-  function libraryContent() {
-    const key = state.library;
-    if (key === 'math') {
-      return studyWeek.map(day => {
-        const { date, label } = dayInfo(day.date);
-        return `<div class="topic"><h4>${label} ${date} · ${day.math.title}</h4>
-          ${resourceRow(mathLinks[date])}</div>`;
-      }).join('');
-    }
-    if (key === 'course') {
-      return chapterGroups.map((ids, index) => `
-        <details class="collection" ${index === 0 ? 'open' : ''}>
-          <summary>${weeks[index].title}${drawIcon('chevron')}</summary>
-          ${ids.map(topicSection).join('')}
-        </details>`).join('');
-    }
-    const topics = {
-      10: ['force', 'power'],
-      11: ['charge', 'coulomb', 'field', 'voltage', 'cap', 'current', 'ohm', 'source', 'energy'],
-      12: ['12-1', '12-2', '12-3'],
-    };
-    const book = notebooks[key];
-    return `<div class="links">${resource(['pdf', book.title, book.file], true)}
-      ${resource(['exercise', 'Phiếu tự luyện', book.file + (key === '10' ? '#page=4' : '#page=7')])}
-      ${resource(['answer', 'Đáp án', book.file + '#page=' + book.pages])}</div>
-      ${topics[key].map(topicSection).join('')}`;
+  function confirmAction(title, message, label) {
+    const dialog = $('#confirm-action');
+    $('#confirm-title').textContent = title;
+    $('#confirm-detail').textContent = message;
+    $('#confirm-submit').textContent = label;
+    dialog.returnValue = '';
+    return new Promise(resolve => {
+      dialog.addEventListener('close', () => resolve(dialog.returnValue === 'accept'), { once: true });
+      dialog.showModal();
+    });
   }
 
-  function renderLibrary() {
-    const tabs = Object.entries(libraryTabs).map(([key, label]) =>
-      `<button data-library="${key}" aria-pressed="${key === state.library}">${label}</button>`).join('');
-    const sourceNames = { plan: 'Lịch Toán gốc', courses: 'Bảng các khóa học', physics: 'Tài liệu gốc Chương 3' };
-    const sourceLinks = Object.entries(sources).map(([key, href]) =>
-      `<a href="${href}" target="_blank" rel="noopener noreferrer">${sourceNames[key]}${drawIcon('out')}</a>`).join('');
-    $('#library').innerHTML = `
-      <div class="page-head"><h1>Kho học liệu</h1></div>
-      <div class="dashboard">
-        <section class="panel library-main">
-          <div class="filters" role="group" aria-label="Chọn bộ học liệu">${tabs}</div>
-          <div id="library-list">${libraryContent()}</div>
-        </section>
-        <aside>
-          <section class="panel book-panel"><h2>${drawIcon('folder')}Tài liệu mang lên lớp</h2>${bookRows()}</section>
-          <section class="panel sources"><h2>Nguồn tham khảo</h2>${sourceLinks}</section>
-        </aside>
-      </div>`;
+  async function clearChapter() {
+    const accepted = await confirmAction('Đặt lại tiến độ 10 tuần?',
+      'Tất cả dấu hoàn thành trong lộ trình Chương 3 trên trình duyệt này sẽ bị xóa.', 'Đặt lại');
+    if (!accepted) return;
+    writeStorage(storageKeys.chapter, null);
+    state.chapter = {};
+    course.updateProgress();
   }
 
-  // Preserve the original Monday–Sunday checkbox identifiers in this course.
-  function dailyTasks(week) {
-    const [lesson, practice, recap] = tasks[week];
-    return [
-      ['practice', 30, 'Ôn nền', 'Viết 5 thẻ nhớ về ' + weeks[week].focus.toLowerCase() + '.'],
-      lesson,
-      ['practice', 30, 'Ghi nhớ bằng sơ đồ', 'Vẽ một hình trong bài hôm qua, sau đó tự giải thích trong 2 phút.'],
-      practice,
-      ['practice', 45, 'Chữa lỗi trong tuần', 'Chọn một câu sai, ghi nguyên nhân và cách kiểm tra ở lần sau.'],
-      ['practice', 60, 'Học bù', 'Hoàn thành phần còn thiếu hoặc xem lại một ví dụ trong video.'],
-      recap,
-    ];
+  function openCourse() {
+    if (course) return;
+    course = studyCourse.mount($('#chapter'), {
+      state,
+      lastWeek: readStorage(storageKeys.courseView).week,
+      saveWeek: week => writeStorage(storageKeys.courseView, { week }),
+      saveTask: (key, checked) => saveChanges('chapter', { [key]: checked }),
+      clearProgress: clearChapter,
+    });
   }
 
-  function renderCourse() {
-    const weekly = weeks.map((week, i) => `<button data-week="${i}" aria-pressed="${i === state.week}">
-      <span>Tuần ${i + 1} <small data-count="${i}"></small></span><b>${week.title}</b></button>`);
-    const filters = { all: 'Tất cả', lesson: 'Học bài', practice: 'Luyện tập' };
-    $('#chapter').innerHTML = `
-      <div class="page-head"><div>
-        <h1>Chương 3 · Từ trường</h1>
-        <p class="subtitle">Lộ trình 10 tuần học sâu sau tuần ôn nền</p>
-      </div><button class="btn" id="reset-chapter">Đặt lại tiến độ 10 tuần</button></div>
-      <div class="course-layout">
-        <div class="panel week-list" role="group" aria-label="Chọn tuần">
-          <h2>Tiến độ <span id="course-count"></span></h2>${weekly.join('')}
-        </div>
-        <section class="panel course-main">
-          <h2 id="week-title"></h2>
-          <div class="filters" role="group" aria-label="Loại nhiệm vụ">
-            ${Object.entries(filters).map(([key, title]) =>
-              `<button data-filter="${key}" aria-pressed="${key === state.filter}">${title}</button>`).join('')}
-          </div>
-          <div id="tasks"></div>
-        </section>
-      </div>`;
-    renderTasks();
-    updateChapterProgress();
-  }
-
-  function updateChapterProgress() {
-    let total = 0;
-    for (const [i] of weeks.entries()) {
-      const count = dailyTasks(i).filter((_, day) => state.chapter[i + '-' + day]).length;
-      total += count;
-      $(`[data-count="${i}"]`).textContent = count + '/7';
-    }
-    $('#course-count').textContent = total + '/70';
-  }
-
-  function renderTasks() {
-    const { week, filter } = state;
-    const labels = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
-    const learningLinks = chapterGroups[week].map(topicSection).join('');
-    $('#week-title').textContent = `Tuần ${week + 1} · ${weeks[week].title}`;
-    $('#tasks').innerHTML = dailyTasks(week).map(([type, duration, title, goal], day) => {
-      if (filter !== 'all' && filter !== type) return '';
-      const key = week + '-' + day;
-      return `<div class="course-task">
-        <input type="checkbox" data-task="${key}" aria-label="Hoàn thành ${labels[day]} · ${title}" ${state.chapter[key] ? 'checked' : ''}>
-        <details ${day === 1 ? 'open' : ''}>
-          <summary>
-            <span><small>${labels[day]} · ${range([startDefault, startDefault + duration])}</small>
-            <strong>${title}</strong><span>${goal}</span></span>
-            ${drawIcon('chevron')}
-          </summary>
-          ${learningLinks}
-        </details>
-      </div>`;
-    }).join('');
-    for (const button of document.querySelectorAll('[data-week]')) {
-      button.setAttribute('aria-pressed', Number(button.dataset.week) === week);
-    }
-    for (const button of document.querySelectorAll('[data-filter]')) {
-      button.setAttribute('aria-pressed', button.dataset.filter === filter);
-    }
+  function openSession(topic) {
+    if (!inFrame) history.pushState(null, '', '#chuong-3');
+    showPage('#chuong-3');
+    course.showSession(topic);
   }
 
   const inFrame = window.self !== window.top;
@@ -1991,13 +3825,21 @@ const drawIcon = (() => {
       else link.removeAttribute('aria-current');
       $('#' + link.dataset.nav).hidden = !active;
     }
-    if (target === 'library') renderLibrary();
-    if (target === 'chapter') renderCourse();
+    if (target === 'library' && !$('#library-list')) {
+      studyLibrary.mount($('#library'), openLesson, openSession);
+    }
+    if (target === 'chapter') openCourse();
     if (target === 'schedule') {
-      const selected = studyWeek.findIndex(day => hash === '#ngay-' + day.date);
+      const selected = studyWeek.findIndex(day => hash === '#ngay-' + day.date ||
+        Object.keys(subjects).some(subject => hash === lessonHash(day.date, subject)));
       if (selected >= 0) state.day = selected;
       renderAgenda();
       renderProgress();
+      const linked = Object.keys(subjects).find(subject => hash === lessonHash(studyWeek[state.day].date, subject));
+      if (linked) {
+        revealLesson(linked, 'read');
+        return;
+      }
     }
     window.scrollTo(0, 0);
   }
@@ -2005,6 +3847,14 @@ const drawIcon = (() => {
   for (const node of document.querySelectorAll('[data-icon]')) {
     node.innerHTML = drawIcon(node.dataset.icon);
   }
+  applyTheme(readStorage(storageKeys.theme).dark);
+  $('#theme').addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    applyTheme(dark);
+    writeStorage(storageKeys.theme, { dark });
+  });
+  systemTheme.addEventListener('change', () => applyTheme(readStorage(storageKeys.theme).dark));
+
   $('#books').innerHTML = bookRows();
   $('#start-time').innerHTML = startChoices.map(t => `<option value="${t}">${clock(t)}</option>`).join('');
   $('#edit-time').addEventListener('click', openTimeDialog);
@@ -2013,8 +3863,12 @@ const drawIcon = (() => {
   $('#all-days').addEventListener('change', renderPreview);
   $('#time-form').addEventListener('submit', updateTime);
   $('#export').addEventListener('click', exportCalendar);
-  $('#print').addEventListener('click', () => window.print());
-  window.addEventListener('beforeprint', printWeek);
+  $('#print').addEventListener('click', () => {
+    $('#schedule').classList.remove('print-sheet');
+    window.print();
+  });
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', () => $('#schedule').classList.remove('print-sheet'));
   if (inFrame) {
     // A srcdoc frame resolves ordinary fragment links against its host page.
     document.addEventListener('click', event => {
@@ -2035,74 +3889,116 @@ const drawIcon = (() => {
     renderAgenda();
   });
 
+  function reviewNext() {
+    const next = lessonPractice.pending(state.answers)[0];
+    const previous = $('#agenda [data-reviewing]');
+    if (previous) {
+      const subject = previous.closest('article').dataset.subject;
+      previous.removeAttribute('data-reviewing');
+      updateQuiz(subject, viewFor(subject).question);
+    }
+    if (next) openLesson(next.day.date, next.subject, 'review', next.index);
+  }
+
+  $('#review').addEventListener('click', reviewNext);
+
+  async function planAction(subject, button) {
+    const data = button.dataset;
+    const view = viewFor(subject);
+    if (data.timerStart) {
+      if (await timer.begin(data.date, subject) && button.isConnected) {
+        showSteps(subject, true);
+        rememberView(subject, { steps: true });
+      }
+    } else if ('showSteps' in data) {
+      showSteps(subject, !view.steps);
+      rememberView(subject, { steps: !view.steps });
+    } else if (data.part) {
+      choosePart(subject, data.part, view.question);
+      rememberView(subject, { part: data.part });
+    } else if ('printSheet' in data) {
+      $('#schedule').classList.add('print-sheet');
+      window.print();
+    } else if ('goQuiz' in data) {
+      showQuestion(subject);
+    } else if ('question' in data) {
+      showQuestion(subject, Number(data.question));
+    } else if ('answer' in data || 'retry' in data) {
+      answerQuestion(subject, button);
+    } else if ('nextReview' in data) {
+      reviewNext();
+    } else if ('finish' in data) {
+      finishLesson(subject);
+    }
+  }
+
   $('#agenda').addEventListener('click', event => {
-    if (event.target.closest('a, label, input, .plan')) return;
+    if (event.target.closest('a, label, input, summary')) return;
     const card = event.target.closest('.session');
-    if (card) togglePlan(card.querySelector('[data-toggle]').dataset.toggle);
+    if (!card) return;
+    const subject = card.dataset.subject;
+    if (event.target.closest('.plan')) {
+      const button = event.target.closest('button');
+      if (button) planAction(subject, button);
+      return;
+    }
+    const panel = $('#plan-' + subject);
+    setPlan(subject, panel.hidden);
+    if (!panel.hidden && panel.getBoundingClientRect().top > window.innerHeight * 0.68) {
+      card.scrollIntoView({ block: 'start' });
+    }
   });
 
   $('#agenda').addEventListener('change', event => {
+    const step = event.target.closest('[data-step]');
+    if (step) {
+      saveChanges('steps', { [step.dataset.step]: step.checked });
+      updateSteps();
+      return;
+    }
     const checkbox = event.target.closest('[data-done]');
     if (!checkbox) return;
-    saveChanges('progress', { [checkbox.dataset.done]: checkbox.checked });
-    checkbox.nextElementSibling.textContent = checkbox.checked ? 'Đã xong' : 'Hoàn thành';
-    renderProgress();
-  });
-
-  $('#library').addEventListener('click', event => {
-    const button = event.target.closest('[data-library]');
-    if (!button) return;
-    state.library = button.dataset.library;
-    for (const tab of document.querySelectorAll('[data-library]')) tab.setAttribute('aria-pressed', tab === button);
-    $('#library-list').innerHTML = libraryContent();
-  });
-
-  $('#chapter').addEventListener('change', event => {
-    const checkbox = event.target.closest('[data-task]');
-    if (!checkbox) return;
-    saveChanges('chapter', { [checkbox.dataset.task]: checkbox.checked });
-    updateChapterProgress();
-  });
-
-  $('#chapter').addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.id === 'reset-chapter') {
-      if (!confirm('Xóa các dấu hoàn thành trong lộ trình Vật lý 10 tuần?')) return;
-      try {
-        localStorage.removeItem(storageKeys.chapter);
-      } catch {
-        $('#storage-error').hidden = false;
-      }
-      state.chapter = {};
-      updateChapterProgress();
-    }
-    if (button.dataset.week) state.week = Number(button.dataset.week);
-    if (button.dataset.filter) state.filter = button.dataset.filter;
-    renderTasks();
+    setDone(checkbox.dataset.done, checkbox.checked);
   });
 
   window.addEventListener('storage', event => {
-    if (event.key === storageKeys.progress) {
+    const changed = group => event.key === null || event.key === storageKeys[group];
+    if (changed('theme')) applyTheme(readStorage(storageKeys.theme).dark);
+    if (changed('answers')) {
+      state.answers = readStorage(storageKeys.answers);
+      for (const subject of Object.keys(subjects)) {
+        const quiz = quizFor(subject);
+        if (quiz && !quiz.hidden) {
+          updateQuiz(subject, Number(quiz.querySelector('[data-current-question]').dataset.currentQuestion));
+        }
+      }
+      updateReview();
+      updateSteps();
+    }
+    if (changed('steps')) {
+      state.steps = readStorage(storageKeys.steps);
+      updateSteps();
+    }
+    if (changed('progress')) {
       state.progress = readStorage(storageKeys.progress);
       for (const input of document.querySelectorAll('[data-done]')) {
         input.checked = !!state.progress[input.dataset.done];
         input.nextElementSibling.textContent = input.checked ? 'Đã xong' : 'Hoàn thành';
       }
       renderProgress();
+      updateSteps();
     }
-    if (event.key === storageKeys.starts) {
+    if (changed('starts')) {
       state.starts = readStarts();
-      renderAgenda();
+      refreshTimes();
     }
-    if (event.key === storageKeys.chapter) {
+    if (changed('chapter')) {
       state.chapter = readStorage(storageKeys.chapter);
-      if ($('#chapter').hidden) return;
-      renderTasks();
-      updateChapterProgress();
+      course?.updateProgress();
     }
   });
 
+  const timer = studyTimer.mount({ read: readStorage, write: writeStorage, openLesson, confirmAction });
   renderDays();
   showPage();
 })();
