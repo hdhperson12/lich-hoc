@@ -1588,6 +1588,7 @@ const studyWeek = [
       goal: 'Đổi mA, μC về đơn vị chuẩn, vẽ lực và nhận biết khi nào hai điện tích hút nhau.',
       topics: ['charge', 'force'],
       pages: [[10, 1, 2], [11, 1]],
+      practice: { grade: 11, page: 1, questions: [1] },
       steps: [
         [15, 'Mở PDF lớp 10 trang 1. Đổi 40 mA và 5 μC, rồi so kết quả ở cuối trang.'],
         [20, 'Sang trang 2. Vẽ hai lực cùng tác dụng lên một vật, 7 N sang trái và 3 N sang phải. Tìm độ lớn và chiều hợp lực.'],
@@ -1617,7 +1618,7 @@ const studyWeek = [
       goal: 'Tính lực giữa hai điện tích và vẽ hướng lực lên điện tích thử âm hoặc dương.',
       topics: ['coulomb', 'field'],
       pages: [[11, 1, 2]],
-      practice: [11, '1 và 2'],
+      practice: { grade: 11, page: 7, questions: [1, 2] },
       steps: [
         [15, 'Ôn lại dấu điện tích. Đổi cm sang m và μC sang C trước khi thay số.'],
         [20, 'Xem ví dụ Coulomb. Áp dụng F = k|q₁q₂|/r² trong không khí, sau đó thử tăng r gấp đôi.'],
@@ -1647,7 +1648,7 @@ const studyWeek = [
       goal: 'Phân biệt U, I và Q rồi dùng Q = CU và I = Δq/Δt trong hai tình huống khác nhau.',
       topics: ['voltage', 'cap', 'current'],
       pages: [[11, 3, 4]],
-      practice: [11, '3 và 4'],
+      practice: { grade: 11, page: 7, questions: [3, 4] },
       steps: [
         [20, 'Xem phần hiệu điện thế. Dùng U = A/q để giải thích đơn vị V bằng J/C.'],
         [20, 'Đọc ví dụ về tụ điện ở trang 3. Đổi μF sang F, tính điện tích trên bản dương bằng Q = CU.'],
@@ -1677,7 +1678,7 @@ const studyWeek = [
       goal: 'Nhận ra mạch nối tiếp và song song, tính điện trở tương đương và dòng qua từng nhánh.',
       topics: ['ohm', 'current'],
       pages: [[11, 4, 5]],
-      practice: [11, '4 và 5'],
+      practice: { grade: 11, page: 7, questions: [4, 5] },
       steps: [
         [15, 'Nhắc lại đơn vị của U, I, R. Làm ví dụ U = IR ở trang 4 và hoàn tất câu 4 trang 7.'],
         [20, 'Xem phần định luật Ohm. Vẽ mạch nối tiếp trang 5, ghi I như nhau và cộng điện trở.'],
@@ -1707,7 +1708,7 @@ const studyWeek = [
       goal: 'Ôn công suất điện rồi dùng quy tắc nắm tay phải để vẽ từ trường quanh dây thẳng.',
       topics: [22, '12-1', 26, 'energy', 'source', 'power'],
       pages: [[10, 3], [11, 6], [12, 1]],
-      practice: [12, '1'],
+      practice: { grade: 12, page: 7, questions: [1] },
       steps: [
         [15, 'Đọc lớp 10 trang 3 và ví dụ công suất ở lớp 11 trang 6. Tính P = UI, sau đó tính điện năng W = Pt.'],
         [20, 'Xem phần tương tác từ trong buổi 22. Ghi cách hai cực của nam châm hút, đẩy nhau.'],
@@ -1737,7 +1738,7 @@ const studyWeek = [
       goal: 'Chọn công thức cho đoạn dây hoặc hạt mang điện, rồi xác định chiều lực.',
       topics: [24, 32, '12-2'],
       pages: [[12, 2, 3]],
-      practice: [12, '2 và 3'],
+      practice: { grade: 12, page: 7, questions: [2, 3] },
       steps: [
         [15, 'Đọc trang 2 và xem ví dụ lực từ ở buổi 24. Vẽ chiều I và B trước khi tìm lực.'],
         [20, 'Tính F = BIℓ sin α trên đoạn dây. Đổi độ dài từ cm sang m và xác định góc giữa I và B.'],
@@ -1767,7 +1768,7 @@ const studyWeek = [
       goal: 'Tính từ thông, dùng định luật Faraday và xác định chiều dòng cảm ứng theo Lenz.',
       topics: [34, 71, '12-3'],
       pages: [[12, 4, 5]],
-      practice: [12, '4 và 5'],
+      practice: { grade: 12, page: 7, questions: [4, 5] },
       steps: [
         [15, 'Mở trang 4, vẽ pháp tuyến của mặt khung. Xem ví dụ từ thông ở buổi 34 và ghi Φ = BS cos α.'],
         [20, 'Tính độ lớn suất điện động cảm ứng trung bình bằng N|ΔΦ|/Δt. Đổi mWb sang Wb.'],
@@ -2009,6 +2010,75 @@ const physicsNotes = {
       ['B vuông góc mặt vòng dây, B = 0,2 T, S = 50 cm². Tính độ lớn từ thông qua vòng.', '50 cm² = 0,005 m². B cùng phương pháp tuyến nên |cos α| = 1. Độ lớn từ thông là 0,001 Wb = 1 mWb.'],
       ['Từ thông qua vòng kín hướng ra khỏi trang và đang giảm. Dòng cảm ứng chạy theo chiều nào khi nhìn vào trang?', 'Theo Lenz, từ trường cảm ứng hướng ra để chống lại sự giảm. Ngón cái tay phải chỉ ra ngoài, các ngón khum ngược chiều kim đồng hồ.'],
     ],
+  },
+};
+
+// Assigned PDF exercises, indexed by grade, page and printed question number.
+const workbookExercises = {
+  11: {
+    1: {
+      1: {
+        prompt: 'Một vật trung hòa mất 5 electron. Điện tích của vật bằng bao nhiêu?',
+        hint: 'Mỗi electron mang −1,6 × 10⁻¹⁹ C. Ban đầu vật có tổng điện tích bằng 0. Mất điện tích âm thì vật mang dấu gì?',
+        solution: 'Mất 5 electron nên vật tích điện dương. Điện tích còn lại là q = 0 − 5 × (−1,6 × 10⁻¹⁹) = +8 × 10⁻¹⁹ C.',
+      },
+    },
+    7: {
+      1: {
+        prompt: 'Hai điện tích +2 μC và +4 μC đặt trong không khí, cách nhau 20 cm. Tính độ lớn lực điện và mô tả chiều lực trên mỗi điện tích.',
+        hint: 'Đổi 20 cm sang mét và mỗi μC sang C. Bình phương khoảng cách trong công thức F = k|q₁q₂|/r². Nhìn dấu của hai điện tích để vẽ lực.',
+        solution: 'Đổi r = 0,20 m. F = 9 × 10⁹ × 2 × 10⁻⁶ × 4 × 10⁻⁶ / 0,20² = 1,8 N. Hai điện tích cùng dấu nên đẩy nhau dọc theo đường nối chúng.',
+      },
+      2: {
+        prompt: 'Hai bản phẳng cách nhau 5 cm, hiệu điện thế 100 V. Đặt q = −3 μC giữa hai bản. Tính E, độ lớn và hướng lực điện.',
+        hint: 'Đổi 5 cm sang mét rồi tính E = U/d. Dùng |q| để tính độ lớn lực. Điện tích âm chịu lực ngược chiều điện trường.',
+        solution: 'E = 100/0,05 = 2 000 V/m. F = 3 × 10⁻⁶ × 2 000 = 0,006 N. Vì q âm nên lực hướng từ bản âm về bản dương.',
+      },
+      3: {
+        prompt: 'Tụ có điện dung 4 μF, được nạp đến 5 V. Tìm điện tích trên bản dương và năng lượng tích trữ.',
+        hint: 'Đổi μF sang F rồi dùng Q = CU. Tụ tích năng lượng W = QU/2. Nhớ chia cho 2.',
+        solution: 'Q = CU = 4 × 10⁻⁶ × 5 = 20 μC. Năng lượng W = QU/2 = 20 × 10⁻⁶ × 5/2 = 50 μJ.',
+      },
+      4: {
+        prompt: 'Điện trở 15 Ω có dòng điện không đổi 200 mA đi qua. Tính U và điện lượng chuyển qua tiết diện dây trong 2 phút.',
+        hint: 'Đổi mA sang A và phút sang giây. Nếu hôm nay chỉ học điện lượng, tính Q = It trước. Sau đó dùng U = IR để tìm điện áp.',
+        solution: 'Đổi I = 0,2 A, t = 120 s. U = IR = 0,2 × 15 = 3 V. Điện lượng Q = It = 0,2 × 120 = 24 C.',
+      },
+      5: {
+        prompt: 'Hai điện trở 4 Ω và 12 Ω mắc song song. Cụm này nối tiếp với điện trở 3 Ω. Đặt 12 V vào hai đầu toàn mạch. Tính dòng qua từng điện trở.',
+        hint: 'Hai điện trở cùng nối vào hai nút nên có chung điện áp. Gộp chúng bằng R₁R₂/(R₁ + R₂), rồi cộng điện trở nối tiếp. Tìm dòng chính trước.',
+        solution: 'Cụm song song có R = 4 × 12/(4 + 12) = 3 Ω. Toàn mạch có R = 3 + 3 = 6 Ω. Dòng qua điện trở 3 Ω là 12/6 = 2 A. Cụm song song có điện áp 2 × 3 = 6 V. Dòng qua 4 Ω là 6/4 = 1,5 A và qua 12 Ω là 6/12 = 0,5 A. Tổng hai dòng nhánh là 2 A, đúng bằng dòng chính.',
+      },
+    },
+  },
+  12: {
+    7: {
+      1: {
+        prompt: 'Một dây thẳng rất dài trong không khí có I = 3 A đi vào trang. Điểm M bên phải dây cách dây 6 cm. Tìm độ lớn và hướng của B.',
+        hint: 'Đổi 6 cm sang mét. Thay vào B ≈ 2 × 10⁻⁷ I/r. Nắm tay phải với ngón cái hướng theo dòng điện, rồi nhìn chiều bốn ngón còn lại ở bên phải dây.',
+        solution: 'B ≈ 2 × 10⁻⁷ × 3/0,06 = 10⁻⁵ T. Ngón cái tay phải hướng vào trang. Đường sức theo chiều kim đồng hồ nên B ở bên phải dây hướng xuống.',
+      },
+      2: {
+        prompt: 'Dây dài 25 cm nằm trong từ trường đều B = 0,2 T, I = 4 A. Góc giữa chiều dòng điện và B là 30°. Tính lực từ.',
+        hint: 'Đổi 25 cm sang mét. Trong F = BIℓ sin α, góc α là góc giữa chiều dòng điện và từ trường. Nhớ sin 30° = 0,5.',
+        solution: 'Đổi 25 cm = 0,25 m. F = BIℓ sin 30° = 0,2 × 4 × 0,25 × 0,5 = 0,10 N.',
+      },
+      3: {
+        prompt: 'Một electron có |q| = 1,6 × 10⁻¹⁹ C bay sang phải với tốc độ 2 × 10⁶ m/s. B = 0,1 T hướng vào trang. Tìm độ lớn và hướng lực từ.',
+        hint: 'Vận tốc vuông góc với B nên F = |q|vB. Tìm chiều lực cho hạt dương trước, rồi đảo chiều vì hạt ở đây là electron.',
+        solution: 'F = 1,6 × 10⁻¹⁹ × 2 × 10⁶ × 0,1 = 3,2 × 10⁻¹⁴ N. Nếu hạt dương thì lực hướng lên. Electron mang điện âm nên lực hướng xuống.',
+      },
+      4: {
+        prompt: 'Vòng dây phẳng có diện tích 50 cm², B = 0,4 T. Góc giữa B và mặt khung là 30°. Tìm độ lớn từ thông qua vòng dây.',
+        hint: 'Một mét vuông bằng 10 000 cm². Trong Φ = BS cos α, góc α được đo với pháp tuyến. Hãy lấy 90° trừ đi góc đề cho.',
+        solution: 'Đổi S = 0,005 m² và lấy góc nhọn với pháp tuyến là 60°. |Φ| = 0,4 × 0,005 × 0,5 = 0,001 Wb = 1 mWb.',
+      },
+      5: {
+        prompt: 'Cuộn 200 vòng kín có từ thông mỗi vòng hướng ra khỏi trang, giảm đều từ 3 mWb đến 1 mWb trong 0,1 s. Tính độ lớn suất điện động và chiều dòng cảm ứng.',
+        hint: 'Tìm độ biến thiên từ thông của một vòng, đổi mWb sang Wb rồi nhân số vòng khi tính |e| = N|ΔΦ|/Δt. Từ thông hướng ra đang giảm, vòng dây phải tạo từ trường theo hướng nào để bù lại?',
+        solution: '|ΔΦ| = 0,002 Wb. Độ lớn suất điện động bằng 200 × 0,002/0,1 = 4 V. Từ thông hướng ra giảm nên B cảm ứng hướng ra. Dòng cảm ứng ngược chiều kim đồng hồ.',
+      },
+    },
   },
 };
 
@@ -2745,12 +2815,31 @@ const studyMaterials = (() => {
 
   function guidedPractice(session) {
     if (!session.practice) return '';
-    const [grade, questions] = session.practice;
+    const { grade, page, questions } = session.practice;
     const file = notebooks[grade].file;
-    return resourceRow([
-      ['exercise', `Phiếu lớp ${grade} · Câu ${questions}`, `${file}#page=7`],
+    const label = questions.join(' và ');
+    const links = page === 7 ? resourceRow([
+      ['exercise', `Phiếu lớp ${grade} · Câu ${label}`, `${file}#page=${page}`],
       ['answer', 'Lời giải · tr. 8', `${file}#page=8`],
-    ]);
+    ]) : '';
+    const items = questions.map(number => {
+      const { prompt, hint, solution } = workbookExercises[grade][page][number];
+      return `<li value="${number}">${prompt}
+        <details class="solution">
+          <summary>Gợi ý câu ${number}${drawIcon('chevron')}</summary>
+          <p>${hint}</p>
+        </details>
+        <details class="solution">
+          <summary>Xem lời giải câu ${number}${drawIcon('chevron')}</summary>
+          <p>${solution}</p>
+        </details>
+      </li>`;
+    });
+    return `${links}
+      <details class="solution primer">
+        <summary>Làm câu ${label} tại đây · Lớp ${grade}, trang ${page}${drawIcon('chevron')}</summary>
+        <ol class="paper-questions">${items.join('')}</ol>
+      </details>`;
   }
 
   function stepInstructions(session, text) {
@@ -2760,7 +2849,7 @@ const studyMaterials = (() => {
       (label, before, number, after) => {
         const page = Number(number);
         const reading = session.pages.find(([, first, last = first]) => page >= first && page <= last);
-        const grade = before || after || reading?.[0] || session.practice?.[0];
+        const grade = before || after || reading?.[0] || session.practice?.grade;
         if (!grade || page > notebooks[grade].pages) return label;
         const [, , url] = pageLink([grade, page]);
         return '<a href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="Mở PDF lớp '
