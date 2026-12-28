@@ -805,8 +805,11 @@ dialog::backdrop { background: rgb(9 38 32 / 40%); }
 #confirm-action form { padding: 23px; }
 #confirm-detail { color: var(--muted); margin-block: 12px 20px; }
 #confirm-action .row { justify-content: end; gap: 8px; flex-wrap: wrap; }
-#time-form, #calendar-dialog form { padding: 18px 24px 24px; }
-#calendar-dialog .row { margin-bottom: 16px; }
+#time-form, #calendar-dialog form, #book-dialog form { padding: 18px 24px 24px; }
+#calendar-dialog .row, #book-dialog .row { margin-bottom: 16px; }
+#book-detail { line-height: 1.5; color: var(--muted); }
+.book-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.book-actions a { flex: 1 0 auto; }
 #time-date { font-size: 14px; color: var(--muted); margin: 0 0 24px; }
 #time-form > label, #calendar-dialog label { font-weight: 580; font-size: 14px; color: var(--ink); }
 select { width: 100%; font-size: 16px; border: 1px solid #cad8cf; border-radius: 9px; padding: 10px; margin-top: 8px; background: white; }
@@ -1329,6 +1332,19 @@ select { width: 100%; font-size: 16px; border: 1px solid #cad8cf; border-radius:
         <button class="btn solid" type="submit">Lưu giờ học</button>
       </form>
     </dialog>
+    <dialog id="book-dialog" aria-labelledby="book-title">
+      <form method="dialog">
+        <div class="row">
+          <h2 id="book-title"></h2>
+          <button type="submit" class="icon-btn" value="cancel" aria-label="Đóng"><i data-icon="close"></i></button>
+        </div>
+        <p id="book-detail"></p>
+        <div class="book-actions">
+          <a class="btn" id="preview-book" target="_blank" rel="noopener noreferrer">Đọc PDF<i data-icon="out"></i></a>
+          <a class="btn solid" id="download-book" download><i data-icon="download"></i>Tải PDF</a>
+        </div>
+      </form>
+    </dialog>
     <dialog id="calendar-dialog" aria-labelledby="calendar-title">
       <form method="dialog">
         <div class="row">
@@ -1343,6 +1359,7 @@ select { width: 100%; font-size: 16px; border: 1px solid #cad8cf; border-radius:
           <option value="physics">Vật lý · 77 buổi đến 15/03</option>
           <option value="week">Tuần đầu · 14 buổi</option>
         </select>
+        <p id="calendar-hours" class="time-rule" hidden></p>
         <p class="time-rule">Lịch dùng giờ Việt Nam. Nếu đã nhập tuần đầu, chọn “Hai môn từ 05/01” để tránh trùng buổi.</p>
         <button class="btn solid" id="calendar-save" type="button"><i data-icon="download"></i>Tải tệp</button>
       </form>
@@ -5484,7 +5501,7 @@ const studyMaterials = (() => {
     return [10, 11, 12].map(grade => {
       const math = subject === 'math';
       const key = math ? 'math' + grade : grade;
-      const { file, title, pages, downloadURL } = notebooks[key];
+      const { file, title, pages } = notebooks[key];
       const label = math ? 'Toán ' + grade : 'Vật lý ' + grade;
       return `
       <div class="book-row">
@@ -5492,7 +5509,7 @@ const studyMaterials = (() => {
           <span class="grade g${grade}">${grade}</span>
           <span><strong>${title}</strong><small>${label} · PDF · ${pages} trang</small></span>
         </a>
-        <a class="icon-btn" href="${downloadURL || file}" download="${math ? 'Toan' : 'Vat-ly'}-${grade}.pdf" aria-label="Tải PDF ${label}" title="Tải PDF ${label}">
+        <a class="icon-btn" ${studyDownloads.bookAttributes(key)} aria-label="Tải PDF ${label}" title="Tải PDF ${label}">
           ${drawIcon('download')}
         </a>
       </div>`;
@@ -6725,6 +6742,107 @@ const mathCourse = (() => {
   return { mount };
 })();
 
+// A Streamlit iframe may suppress downloads. Open the matching file control
+// on the static site, carrying only seven weekday settings in a URL fragment.
+const studyDownloads = (() => {
+  const { startChoices, startDefault, clock, pagesRoot, dayInfo } = studyCalendar;
+  const names = {
+    week: 'Lich-Toan-Ly-29-12-2026', math: 'Lich-Toan-24-tuan', physics: 'Lich-Ly-11-tuan',
+    all: 'Lich-Toan-Ly-den-10-06-2027', later: 'Lich-Toan-Ly-tu-05-01-2027',
+  };
+  const $ = selector => document.querySelector(selector);
+  let importedTimes;
+
+  function bookName(key) {
+    const prefix = String(key).startsWith('math') ? 'Toan-' : 'Vat-ly-';
+    return prefix + String(key).slice(-2) + '.pdf';
+  }
+
+  function bookAttributes(key) {
+    if (window.self !== window.top) {
+      return `href="${pagesRoot}#tai-pdf-${key}" target="_blank" rel="noopener noreferrer"`;
+    }
+    const book = notebooks[key];
+    return `href="${book.file}" download="${bookName(key)}"`;
+  }
+
+  function exportTitle(target) {
+    if (window.self !== window.top) return 'Tải lịch .ics trong thẻ mới';
+    return target === 'schedule' ? 'Tải 14 buổi học về lịch cá nhân (.ics)' : 'Chọn lịch học để tải (.ics)';
+  }
+
+  function saveCalendar(starts, kind) {
+    const file = new Blob([studyCourse.makeCalendar(starts, kind)], { type: 'text/calendar;charset=utf-8' });
+    const anchor = document.createElement('a');
+    anchor.href = URL.createObjectURL(file);
+    anchor.download = names[kind] + '.ics';
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 10000);
+  }
+
+  function showCalendar(kind, times) {
+    importedTimes = times;
+    const hours = $('#calendar-hours');
+    hours.hidden = !times;
+    if (times) {
+      const starts = studyWeek.map(day => times[day.date]);
+      const summary = new Set(starts).size === 1 ? clock(starts[0])
+        : studyWeek.map(({ date }) => dayInfo(date).short + ' ' + clock(times[date])).join(' · ');
+      hours.textContent = 'Giờ bắt đầu từ Streamlit · ' + summary;
+    }
+    $('#calendar-kind').value = kind;
+    $('#calendar-dialog').showModal();
+  }
+
+  function openRequest(hash) {
+    const bookMatch = hash.match(/^#tai-pdf-((?:math)?1[012])$/);
+    if (bookMatch) {
+      const key = bookMatch[1];
+      const book = notebooks[key];
+      const math = key.startsWith('math');
+      const subject = math ? 'Toán ' : 'Vật lý ';
+      $('#book-title').textContent = subject + key.slice(-2) + ' · PDF';
+      $('#book-detail').textContent = book.title + ' · ' + book.pages + ' trang';
+      $('#preview-book').href = book.file;
+      $('#download-book').href = book.file;
+      $('#download-book').download = bookName(key);
+      $('#book-dialog').showModal();
+      return math ? '#lo-trinh-toan' : '#lich-tuan';
+    }
+    const request = hash.match(/^#tai-lich-(math|physics|all|week)-(\d{4}(?:-\d{4}){6})$/);
+    if (!request) return;
+    const [, kind, values] = request;
+    const starts = values.split('-').map(Number);
+    if (!starts.every(value => startChoices.includes(value))) return;
+    const times = Object.fromEntries(studyWeek.map(({ date }, i) => [date, starts[i]]));
+    showCalendar(kind, times);
+    return { math: '#lo-trinh-toan', physics: '#chuong-3', week: '#lich-tuan', all: '#hoc-lieu' }[kind];
+  }
+
+  function mount(state) {
+    $('#export').addEventListener('click', () => {
+      const target = $('[data-nav][aria-current]').dataset.nav;
+      const kind = { schedule: 'week', 'math-course': 'math', chapter: 'physics', library: 'all' }[target];
+      if (window.self !== window.top) {
+        const values = studyWeek.map(({ date }) => state.starts[date] ?? startDefault).join('-');
+        window.open(pagesRoot + '#tai-lich-' + kind + '-' + values, '_blank', 'noopener,noreferrer');
+      } else if (kind === 'week') {
+        saveCalendar(state.starts, kind);
+      } else {
+        showCalendar(kind);
+      }
+    });
+    $('#calendar-save').addEventListener('click', () => {
+      saveCalendar(importedTimes || state.starts, $('#calendar-kind').value);
+      $('#calendar-dialog').close();
+    });
+  }
+
+  return { mount, bookAttributes, exportTitle, openRequest };
+})();
+
 // Classic scripts allow opening the study folder directly, including offline.
 (() => {
   const $ = selector => document.querySelector(selector);
@@ -7131,21 +7249,6 @@ const mathCourse = (() => {
     refreshTimes();
   }
 
-  function exportCalendar(kind) {
-    const names = {
-      week: 'Lich-Toan-Ly-29-12-2026', math: 'Lich-Toan-24-tuan', physics: 'Lich-Ly-11-tuan',
-      all: 'Lich-Toan-Ly-den-10-06-2027', later: 'Lich-Toan-Ly-tu-05-01-2027',
-    };
-    const file = new Blob([studyCourse.makeCalendar(state.starts, kind)], { type: 'text/calendar;charset=utf-8' });
-    const anchor = document.createElement('a');
-    anchor.href = URL.createObjectURL(file);
-    anchor.download = names[kind] + '.ics';
-    document.body.append(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(anchor.href), 10000);
-  }
-
   function preparePrint() {
     if ($('#schedule').hidden) return;
     if ($('#schedule').classList.contains('print-sheet')) {
@@ -7226,6 +7329,13 @@ const mathCourse = (() => {
   const inFrame = window.self !== window.top;
 
   function showPage(hash = location.hash) {
+    if (hash.startsWith('#tai-') && !inFrame) {
+      const destination = studyDownloads.openRequest(hash);
+      if (destination) {
+        hash = destination;
+        history.replaceState(null, '', hash);
+      }
+    }
     const physicsDate = hash.startsWith('#ly-') ? hash.slice(4) : '';
     let target = { '#hoc-lieu': 'library', '#chuong-3': 'chapter', '#lo-trinh-toan': 'math-course' }[hash] || 'schedule';
     if (hash.startsWith('#toan-')) target = 'math-course';
@@ -7239,8 +7349,7 @@ const mathCourse = (() => {
     if (target === 'library' && !$('#library-list')) {
       studyLibrary.mount($('#library'), openLesson, openSession);
     }
-    const exportButton = $('#export');
-    exportButton.title = target === 'schedule' ? 'Tải 14 buổi học về lịch cá nhân (.ics)' : 'Chọn lịch học để tải (.ics)';
+    $('#export').title = studyDownloads.exportTitle(target);
     if (target === 'math-course') {
       openMath(hash);
       return;
@@ -7285,18 +7394,7 @@ const mathCourse = (() => {
   $('#start-time').addEventListener('change', renderPreview);
   $('#all-days').addEventListener('change', renderPreview);
   $('#time-form').addEventListener('submit', updateTime);
-  $('#export').addEventListener('click', () => {
-    if (!$('#schedule').hidden) return exportCalendar('week');
-    let kind = 'all';
-    if (!$('#math-course').hidden) kind = 'math';
-    if (!$('#chapter').hidden) kind = 'physics';
-    $('#calendar-kind').value = kind;
-    $('#calendar-dialog').showModal();
-  });
-  $('#calendar-save').addEventListener('click', () => {
-    exportCalendar($('#calendar-kind').value);
-    $('#calendar-dialog').close();
-  });
+  studyDownloads.mount(state);
   $('#print').addEventListener('click', () => {
     $('#schedule').classList.remove('print-sheet');
     window.print();
